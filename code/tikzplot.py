@@ -82,8 +82,11 @@ class Plot:
         o.append(r"\node[below] at (%.3f,-0.55) {%s};" % (self.w / 2, self.xlabel))
         o.append(r"\node[rotate=90,above] at (-1.0,%.3f) {%s};" % (self.h / 2, self.ylabel))
         if self.leg:
-            x0 = 0.25 if "w" in legend_at else self.w - 4.3
-            y0 = self.h - 0.3 if "n" in legend_at else 0.35 + 0.42 * (len(self.leg) - 1)
+            if isinstance(legend_at, tuple):
+                x0, y0 = legend_at
+            else:
+                x0 = 0.25 if "w" in legend_at else self.w - 4.3
+                y0 = self.h - 0.3 if "n" in legend_at else 0.35 + 0.42 * (len(self.leg) - 1)
             for k, (c, st, lab, kind) in enumerate(self.leg):
                 y = y0 - 0.42 * k
                 if kind == "line":
