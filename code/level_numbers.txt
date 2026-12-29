@@ -1,0 +1,7 @@
+D=3 total/(pi D(D-1)/2) = 0.9978; branch/(pi/2) [1.998, 2.989, 1.0]; level vertices [2, 3, 1]
+D=5 total/(pi D(D-1)/2) = 0.9762; branch/(pi/2) [1.001, 4.053, 6.667, 5.793, 2.01]; level vertices [1, 4, 7, 6, 2]
+D=8 total/(pi D(D-1)/2) = 0.9951; branch/(pi/2) [3.012, 6.971, 7.964, 7.979, 8.93, 9.942, 7.941, 2.987]; level vertices [3, 7, 8, 8, 9, 10, 8, 3]
+D=3 real: longest ground path / (pi/2 (D-1)) = 1.4389; longest total / (pi D(D-1)/2) = 0.9998
+D=3 complex: longest ground path / (pi/2 (D-1)) = 1.3248; longest total / (pi D(D-1)/2) = 0.9991
+D=4 real: longest ground path / (pi/2 (D-1)) = 1.2716; longest total / (pi D(D-1)/2) = 0.9967
+D=4 complex: longest ground path / (pi/2 (D-1)) = 1.1424; longest total / (pi D(D-1)/2) = 0.9903

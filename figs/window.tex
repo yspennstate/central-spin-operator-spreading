@@ -1,0 +1,53 @@
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize}]
+\begin{scope}
+\clip (-0.02,-0.02) rectangle (11.020,5.680);
+\fill[black] (0.000,5.185) circle (1.5pt);
+\fill[black] (0.393,5.088) circle (1.5pt);
+\fill[black] (0.715,5.004) circle (1.5pt);
+\fill[black] (1.222,4.863) circle (1.5pt);
+\fill[black] (1.616,4.749) circle (1.5pt);
+\fill[black] (1.937,4.652) circle (1.5pt);
+\fill[black] (2.331,4.532) circle (1.5pt);
+\fill[black] (2.652,4.431) circle (1.5pt);
+\fill[black] (3.084,4.293) circle (1.5pt);
+\fill[black] (3.431,4.180) circle (1.5pt);
+\fill[black] (3.825,4.051) circle (1.5pt);
+\fill[black] (4.188,3.931) circle (1.5pt);
+\fill[black] (4.556,3.808) circle (1.5pt);
+\fill[black] (4.943,3.678) circle (1.5pt);
+\fill[black] (5.326,3.549) circle (1.5pt);
+\fill[black] (5.693,3.424) circle (1.5pt);
+\fill[black] (6.069,3.297) circle (1.5pt);
+\fill[black] (6.449,3.167) circle (1.5pt);
+\fill[black] (6.826,3.038) circle (1.5pt);
+\fill[black] (7.212,2.906) circle (1.5pt);
+\fill[black] (7.589,2.777) circle (1.5pt);
+\fill[black] (7.968,2.647) circle (1.5pt);
+\fill[black] (8.347,2.517) circle (1.5pt);
+\fill[black] (8.726,2.386) circle (1.5pt);
+\fill[black] (9.105,2.256) circle (1.5pt);
+\fill[black] (9.482,2.126) circle (1.5pt);
+\fill[black] (9.862,1.996) circle (1.5pt);
+\fill[black] (10.241,1.865) circle (1.5pt);
+\fill[black] (10.621,1.734) circle (1.5pt);
+\fill[black] (11.000,1.604) circle (1.5pt);
+\draw[dashed,blue!70!black] (0.000,5.397) -- (0.393,5.261) -- (0.715,5.151) -- (1.222,4.976) -- (1.616,4.840) -- (1.937,4.729) -- (2.331,4.593) -- (2.652,4.483) -- (3.084,4.334) -- (3.431,4.214) -- (3.825,4.078) -- (4.188,3.953) -- (4.556,3.826) -- (4.943,3.693) -- (5.326,3.561) -- (5.693,3.434) -- (6.069,3.304) -- (6.449,3.173) -- (6.826,3.043) -- (7.212,2.910) -- (7.589,2.780) -- (7.968,2.649) -- (8.347,2.519) -- (8.726,2.388) -- (9.105,2.258) -- (9.482,2.127) -- (9.862,1.997) -- (10.241,1.866) -- (10.621,1.735) -- (11.000,1.604);
+\end{scope}
+\draw (0,0) rectangle (11.000,5.600);
+\draw (0.000,0) -- (0.000,-0.08) node[below] {$8$};
+\draw (1.222,0) -- (1.222,-0.08) node[below] {$16$};
+\draw (3.667,0) -- (3.667,-0.08) node[below] {$64$};
+\draw (6.111,0) -- (6.111,-0.08) node[below] {$256$};
+\draw (8.556,0) -- (8.556,-0.08) node[below] {$1024$};
+\draw (11.000,0) -- (11.000,-0.08) node[below] {$4096$};
+\draw (0,0.000) -- (-0.08,0.000) node[left] {$0.01$};
+\draw (0,1.336) -- (-0.08,1.336) node[left] {$0.03$};
+\draw (0,2.800) -- (-0.08,2.800) node[left] {$0.1$};
+\draw (0,4.136) -- (-0.08,4.136) node[left] {$0.3$};
+\node[below] at (5.500,-0.55) {number of outer spins $n$};
+\node[rotate=90,above] at (-1.0,2.800) {$\Pr(|x|\le 2J)$};
+\fill[black] (7.000,5.300) circle (1.7pt);
+\node[anchor=west] at (7.350,5.300) {exact};
+\draw[dashed,blue!70!black] (6.700,4.880) -- (7.300,4.880);
+\node[anchor=west] at (7.350,4.880) {$3\sqrt{2/\pi n}$};
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize}]
+\begin{scope}
+\clip (-0.02,-0.02) rectangle (11.020,5.680);
+\draw[thick,blue!70!black] (0.000,0.053) -- (2.750,0.098) -- (5.500,0.162) -- (8.250,0.250) -- (11.000,0.364);
+\draw[thick,green!45!black] (0.000,0.444) -- (2.750,0.687) -- (5.500,0.964) -- (8.250,1.252) -- (11.000,1.533);
+\draw[thick,orange!85!black] (0.467,0.594) -- (3.217,0.871) -- (5.967,1.161) -- (8.717,1.436) -- (10.744,1.620);
+\draw[densely dotted,thick,black!55] (0.000,1.578) -- (11.000,3.683);
+\end{scope}
+\draw (0,0) rectangle (11.000,5.600);
+\draw (0.000,0) -- (0.000,-0.08) node[below] {$8$};
+\draw (2.750,0) -- (2.750,-0.08) node[below] {$16$};
+\draw (5.500,0) -- (5.500,-0.08) node[below] {$32$};
+\draw (8.250,0) -- (8.250,-0.08) node[below] {$64$};
+\draw (11.000,0) -- (11.000,-0.08) node[below] {$128$};
+\draw (0,0.000) -- (-0.08,0.000) node[left] {$1$};
+\draw (0,1.668) -- (-0.08,1.668) node[left] {$3$};
+\draw (0,3.495) -- (-0.08,3.495) node[left] {$10$};
+\draw (0,5.163) -- (-0.08,5.163) node[left] {$30$};
+\node[below] at (5.500,-0.55) {number of outer spins $n$};
+\node[rotate=90,above] at (-1.0,2.800) {size at $t=1/J$};
+\draw[thick,blue!70!black] (0.250,5.300) -- (0.850,5.300);
+\node[anchor=west] at (0.900,5.300) {$r=1$ coupling operators};
+\draw[thick,green!45!black] (0.250,4.880) -- (0.850,4.880);
+\node[anchor=west] at (0.900,4.880) {$r=2$ coupling operators};
+\draw[thick,orange!85!black] (0.250,4.460) -- (0.850,4.460);
+\node[anchor=west] at (0.900,4.460) {$r=3$ coupling operators};
+\draw[densely dotted,thick,black!55] (0.250,4.040) -- (0.850,4.040);
+\node[anchor=west] at (0.900,4.040) {$\sqrt n$};
+\end{tikzpicture}

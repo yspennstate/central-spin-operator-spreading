@@ -1,0 +1,14 @@
+n=64 K=4 D=64 weight 0.1469 mass 0.99950
+n=64 K=8 D=64 weight 0.2318 mass 0.99950
+n=64 K=16 D=64 weight 0.3098 mass 0.99950
+n=64 K=32 D=112 weight 0.3515 mass 0.99950
+n=64 K=64 D=224 weight 0.3671 mass 0.99950
+n=256 K=8 D=64 weight 0.1333 mass 0.99947
+n=256 K=16 D=64 weight 0.2192 mass 0.99947
+n=256 K=32 D=112 weight 0.3044 mass 0.99947
+n=256 K=64 D=224 weight 0.3496 mass 0.99947
+n=256 K=128 D=448 weight 0.3661 mass 0.99947
+n=1024 K=16 D=64 weight 0.1258 mass 0.99949
+n=1024 K=32 D=112 weight 0.2152 mass 0.99949
+n=1024 K=64 D=224 weight 0.3031 mass 0.99949
+n=1024 K=128 D=448 weight 0.3488 mass 0.99949

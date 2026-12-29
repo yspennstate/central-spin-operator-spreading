@@ -1,0 +1,44 @@
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize}]
+\begin{scope}
+\clip (-0.02,-0.02) rectangle (11.020,5.680);
+\draw[thick,black!55] (0.000,1.828) -- (2.750,2.884) -- (5.500,3.855) -- (8.250,4.374) -- (11.000,4.568);
+\fill[black!55] (0.000,1.828) circle (1.6pt);
+\fill[black!55] (2.750,2.884) circle (1.6pt);
+\fill[black!55] (5.500,3.855) circle (1.6pt);
+\fill[black!55] (8.250,4.374) circle (1.6pt);
+\fill[black!55] (11.000,4.568) circle (1.6pt);
+\draw[thick,green!45!black] (0.000,1.659) -- (2.750,2.728) -- (5.500,3.788) -- (8.250,4.350) -- (11.000,4.556);
+\fill[green!45!black] (0.000,1.659) circle (1.6pt);
+\fill[green!45!black] (2.750,2.728) circle (1.6pt);
+\fill[green!45!black] (5.500,3.788) circle (1.6pt);
+\fill[green!45!black] (8.250,4.350) circle (1.6pt);
+\fill[green!45!black] (11.000,4.556) circle (1.6pt);
+\draw[thick,blue!70!black] (0.000,1.565) -- (2.750,2.678) -- (5.500,3.772) -- (8.250,4.341);
+\fill[blue!70!black] (0.000,1.565) circle (1.6pt);
+\fill[blue!70!black] (2.750,2.678) circle (1.6pt);
+\fill[blue!70!black] (5.500,3.772) circle (1.6pt);
+\fill[blue!70!black] (8.250,4.341) circle (1.6pt);
+\draw[dashed,red!75!black] (0.000,4.667) -- (11.000,4.667);
+\end{scope}
+\draw (0,0) rectangle (11.000,5.600);
+\draw (0.000,0) -- (0.000,-0.08) node[below] {$0.5$};
+\draw (2.750,0) -- (2.750,-0.08) node[below] {$1$};
+\draw (5.500,0) -- (5.500,-0.08) node[below] {$2$};
+\draw (8.250,0) -- (8.250,-0.08) node[below] {$4$};
+\draw (11.000,0) -- (11.000,-0.08) node[below] {$8$};
+\draw (0,0.000) -- (-0.08,0.000) node[left] {$0$};
+\draw (0,1.244) -- (-0.08,1.244) node[left] {$0.1$};
+\draw (0,2.489) -- (-0.08,2.489) node[left] {$0.2$};
+\draw (0,3.733) -- (-0.08,3.733) node[left] {$0.3$};
+\draw (0,4.978) -- (-0.08,4.978) node[left] {$0.4$};
+\node[below] at (5.500,-0.55) {pulse degree $L$ divided by $\sqrt n$};
+\node[rotate=90,above] at (-1.0,2.800) {weight per outer spin};
+\draw[thick,black!55] (6.700,1.610) -- (7.300,1.610);
+\node[anchor=west] at (7.350,1.610) {$n=64$};
+\draw[thick,green!45!black] (6.700,1.190) -- (7.300,1.190);
+\node[anchor=west] at (7.350,1.190) {$n=256$};
+\draw[thick,blue!70!black] (6.700,0.770) -- (7.300,0.770);
+\node[anchor=west] at (7.350,0.770) {$n=1024$};
+\draw[dashed,red!75!black] (6.700,0.350) -- (7.300,0.350);
+\node[anchor=west] at (7.350,0.350) {$3/8$};
+\end{tikzpicture}

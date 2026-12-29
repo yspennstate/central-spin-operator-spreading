@@ -1,0 +1,11 @@
+random D=2 largest of 5: 3.142 bound 4.443 ratio 0.707
+random D=3 largest of 5: 8.412 bound 13.329 ratio 0.631
+random D=4 largest of 5: 13.244 bound 26.657 ratio 0.497
+random D=6 largest of 5: 29.694 bound 66.643 ratio 0.446
+random D=8 largest of 5: 47.892 bound 124.401 ratio 0.385
+random D=12 largest of 5: 74.931 bound 293.230 ratio 0.256
+grid D=2: 3.141 bound 4.443 ratio 0.707, pi m^2 = 3.142
+grid D=4: 12.396 bound 26.657 ratio 0.465, pi m^2 = 12.566
+grid D=6: 27.823 bound 66.643 ratio 0.417, pi m^2 = 28.274
+grid D=8: 49.409 bound 124.401 ratio 0.397, pi m^2 = 50.265
+grid D=12: 111.056 bound 293.230 ratio 0.379, pi m^2 = 113.097

@@ -1,0 +1,9 @@
+n=256 L=4 D=24 weight 0.0749  size/(sqrt(n) L) 0.300
+n=256 L=8 D=48 weight 0.1320  size/(sqrt(n) L) 0.264
+n=256 L=16 D=96 weight 0.2235  size/(sqrt(n) L) 0.223
+n=1024 L=4 D=24 weight 0.0378  size/(sqrt(n) L) 0.303
+n=1024 L=8 D=48 weight 0.0687  size/(sqrt(n) L) 0.275
+n=1024 L=16 D=96 weight 0.1286  size/(sqrt(n) L) 0.257
+n=4096 L=4 D=24 weight 0.0190  size/(sqrt(n) L) 0.303
+n=4096 L=8 D=48 weight 0.0347  size/(sqrt(n) L) 0.278
+n=4096 L=16 D=96 weight 0.0670  size/(sqrt(n) L) 0.268

@@ -1,0 +1,22 @@
+size/sqrt(n) at n=8192, t=1, h=0.3,1,4: [np.float64(0.1154), np.float64(0.8401), np.float64(0.4878)]
+pulse size at n=8192: 8192.0
+strength sweep n=64: largest size/sqrt n 1.302 at h = 1.62
+strength sweep n=256: largest size/sqrt n 1.263 at h = 1.62
+strength sweep n=1024: largest size/sqrt n 1.238 at h = 1.62
+finite pulse h/nJ=0.01, n=4096: size/n = 0.80686
+finite pulse h/nJ=0.1, n=4096: size/n = 0.99991
+finite pulse h/nJ=1, n=4096: size/n = 1.0
+total variation of the time average on [-4000,4000] (t=1): 4.567
+same on [-R,R] for R = [10, 40, 160, 640, 4000] [3.262, 4.246, 4.49, 4.55, 4.567]
+D=2 largest size/sqrt n at n=4096: 1.2174
+D=4 largest size/sqrt n at n=4096: 0.6769
+D=6 largest size/sqrt n at n=4096: 0.4625
+unequal couplings n=14: max |pulse weight - product formula|: 4.440892098500626e-16
+groups r=1 sizes [8, 16, 32, 64, 128] [1.036, 1.067, 1.113, 1.179, 1.271]
+groups r=2 sizes [8, 16, 32, 64, 128] [1.34, 1.573, 1.887, 2.282, 2.746]
+groups r=3 sizes [9, 18, 36, 72, 120] [1.478, 1.775, 2.149, 2.576, 2.907]
+first time size >= n/4, constant field 1.0 [(8, 0.82), (12, 0.92), (16, 1.0), (24, 1.13), (32, 1.26), (48, 4.07), (64, 13.74), (96, 23.46), (128, 33.15), (192, 43.49), (256, 110.22)]
+first time size >= n/4, constant field 4.0 [(8, 1.06), (12, 1.17), (16, 1.28), (24, 1.79), (32, 1.88), (48, 2.04), (64, 2.5), (96, 3.0), (128, 3.39), (192, 9.03), (256, 10.39)]
+n=9 largest size over Jt<=pi, field 1.0 5.076
+n=9 largest size over Jt<=pi, field 3.0 6.728
+n=9 largest size over Jt<=pi, field 10.0 3.323

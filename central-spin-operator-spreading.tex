@@ -1,0 +1,951 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\N}{\mathsf N}
+\newcommand{\up}{{\uparrow}}
+\newcommand{\dn}{{\downarrow}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{2em}
+\title[Operator spreading through a central system]{Operator spreading through a central system: from order $\sqrt n$ to order $n$}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{26 December 2026}
+
+\hypersetup{pdftitle={Operator spreading through a central system: from order sqrt(n) to order n},pdfauthor={Yitzchak Shmalo}}
+\pagestyle{plain}
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries \@title\end{center}}\makeatother
+\usepackage{longtable}
+\ifdefined\pdflinkmargin\pdflinkmargin=0pt\relax\fi
+\begin{document}
+\begin{abstract}
+A quantum system is coupled to $n$ spins one half through their $z$ components, and we ask on how many of them an operator $X_a(t)$ acts at times of order one over the coupling. Take a static Hamiltonian in which the spins couple through a bounded number of operators of a central system of dimension $D$. Then the answer is at most of order $D\sqrt n\log n$, however strong the central Hamiltonian is, and for $D\le\sqrt n$ this is sharp up to logarithms. So, up to logarithms, reaching order $n$ takes dimension $\sqrt n$. One $\pi/2$ pulse on a single central spin does it too, and so does a static two-body Hamiltonian of norm $O(nJ)$ with a chain on the central spin. A driven cavity, a centre of infinite dimension, spreads it to order $\min\{n,\sqrt n\,(F/J)^{2/3}\}$ spins at drive strength $F$ (for $F$ from a constant times $J$ upwards, with no upper limit if $\sin Jt\ne0$ and up to any fixed power of $n$ at the echo times), the cavity starting in its vacuum, so order $n$ takes a drive of order $n^{3/4}J$; far above it almost every drive reaches half of the spins. The upper bound counts how often the eigenvector curves of a matrix pencil cross a random quadric.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+A central spin coupled to many others is the standard model of a qubit in a solid, for instance an electron in a quantum dot among nuclear spins~\cite{KLG}, and it is the simplest system in which every spin is two steps from every other. It is natural to ask how fast information spreads through it. Sekino and Susskind conjectured that no system scrambles faster than in a time of order $\log n$~\cite{SS}, and Lashkari, Stanford, Hastings, Osborne and Hayden proved versions of this bound for dense two-body interactions whose pairwise strength is of order $1/n$~\cite{LSHOH}. A star is not dense in this sense: each bond has strength $J$ independent of $n$. Lucas showed that on the star operators of the central spin become large in a time of order $1/J$, and computed how the autocorrelation of an outer spin decays in a small transverse field~\cite{Lucas}.
+
+We prove bounds on how many outer spins an operator of one outer spin reaches, in the case where the couplings to them commute, so that each $z_b=\pm1$ is conserved. The model is
+\begin{equation}\label{H}
+ H=K+\sum_{g=1}^r\Bigl(\sum_{a\in G_g}c_aZ_a\Bigr)M_g+\sum_{a=1}^nd_aZ_a,
+\end{equation}
+where $K$ and $M_1,\dots,M_r$ are Hermitian operators on the central space $\C^D$, $\norm{M_g}\le1$, the sets $G_1,\dots,G_r$ partition the outer spins, and $X_a,Y_a,Z_a$ are the Pauli matrices of outer spin $a$ (Figure~\ref{fig:model}). Nothing is assumed about the size of $K$. The \emph{size} $\N(O)$ of an operator $O$ is the mean number of outer spins on which it acts (Definition~\ref{def:size}).
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\node[draw,thick,rounded corners,minimum width=26mm,minimum height=16mm,fill=black!6,align=center] (c) at (0,0) {central system\\ $\C^D$, any $K$};
+\foreach \i/\ang/\lab in {1/15/1,2/55/2,3/95/3,4/135/4,5/175/5,6/215/6,7/255/7,8/295/\dots,9/335/n}{
+ \node[draw,circle,minimum size=7mm,inner sep=0pt] (s\i) at (\ang:3.3) {$\lab$};
+ \draw (c) -- (s\i);}
+\node[anchor=west] at (15:3.8) {$c_1Z_1M_{g(1)}$};
+\node[anchor=west] at (335:3.8) {$c_nZ_nM_{g(n)}$};
+\end{tikzpicture}
+\caption{The model~\eqref{H}. Outer spins do not interact with one another and couple to the centre through $Z_a$ only.}\label{fig:model}
+\end{figure}
+
+\begin{theorem}\label{thm:any}
+Let $0<\kappa\le1$ and $\kappa J\le|c_b|\le J$ for all $b$. There is a constant $C$ depending only on $\kappa$ such that for every $a\in G_g$, with $n_g=|G_g|$, every $t$ and $\tau=J|t|$, and for $O=X_a$ or $Y_a$,
+\[
+ \N(O(t))\le 1+C D\,\tau\log(2+n\tau)\,\min\Bigl\{\frac{n}{\sqrt{n_g}},\ \sum_{h=1}^r\sqrt{n_h}\Bigr\} ,
+ \qquad n_h=|G_h| .
+\]
+\end{theorem}
+
+In words: at times of order $1/J$ a flip of one outer spin is felt, through the centre, by only about $\sqrt n$ of the others. When all spins couple through the same operator, $r=1$, this is $1+CD\tau\log(2+n\tau)\sqrt n$. The sum is at most $\sqrt{rn}$, so for a bounded number of coupling operators the order is $D\sqrt n\log n$ for every spin, also for one which is alone in its group. For independent central spins the logarithm and the dependence on the dimension can be removed, with couplings in arbitrary directions.
+
+\begin{theorem}\label{thm:ind}
+Let central spins $\ell=1,\dots,k$ with Pauli vectors $\sigma_\ell$ and outer spins $a=1,\dots,n$ evolve under
+\[
+ H=\sum_{\ell=1}^k\Bigl(f_\ell+\sum_{a=1}^nc_{\ell a}Z_a\Bigr)\cdot\sigma_\ell+\sum_{a=1}^nd_aZ_a ,
+\]
+where $f_\ell,c_{\ell a}\in\R^3$. Suppose that $|c_{\ell a}|\le J_\ell$, that $|c_{\ell a}|\ge\kappa J_\ell$ for at least $\kappa n$ of the $a$, for each $\ell$, and that $\sum_\ell J_\ell^2\le J^2$. Then for $O=X_a$ or $Y_a$ and every $t$,
+\[
+ \N(O(t))\le1+C\sqrt n\,\tau^2(1+\tau),
+\]
+where $C$ depends only on $\kappa$. If $k=1$ the last term may be replaced by $C\sqrt n\,(1+\tau)\min(\tau^2,1)$.
+\end{theorem}
+
+The dimension of the centre cannot be left free. A centre whose dimension grows slowly with $n$ does, at constant couplings, what a pulse does.
+
+\begin{theorem}\label{thm:clock}
+Fix $0<\varepsilon<1/2$. For every large $n$ there is a Hamiltonian of the form~\eqref{H} with $r=1$, all $c_b=J$, a central space of dimension at most $2\lceil n^{1/2+\varepsilon}\rceil$ and $\norm H\le(1+o(1))\,nJ$, such that for every outer spin $a$
+\[
+ \N\bigl(X_a(\pi/2J)\bigr)=\Bigl(\frac38+o(1)\Bigr)n .
+\]
+\end{theorem}
+
+So a centre of bounded dimension reaches order $\sqrt n$ spins, up to a logarithm, and a centre of dimension $n^{1/2+\varepsilon}$, which is what about $(\frac12+\varepsilon)\log_2n$ central spins provide, can reach a fixed fraction of all of them. With Proposition~\ref{prop:growth} this fixes the threshold up to lower order terms: with couplings through one operator, $k$ interacting central spins reach order $n$ if $k\ge(\frac12+\varepsilon)\log_2n$ and cannot if $k\le(\frac12-\varepsilon)\log_2n$.
+
+The same can be done with terms that involve two spins only. Let the central spin, now called spin~$0$, be the first site of a chain with sites $1,\dots,M$, whose Pauli matrices \leavevmode\phantomsection\label{def:n0}we write $X'_k,Y'_k,Z'_k$, and \leavevmode\phantomsection\label{def:n1}put $X'_0=X_0$, $Y'_0=Y_0$. Let
+\begin{equation}\label{Hchain}
+ H=JZ_0\sum_{b=1}^nZ_b+\frac g2\bigl(X'_0X'_1+Y'_0Y'_1\bigr)+\frac\kappa2\sum_{k=1}^{M-1}\bigl(X'_kX'_{k+1}+Y'_kY'_{k+1}\bigr).
+\end{equation}
+
+\begin{theorem}\label{thm:chain}
+\leavevmode\phantomsection\label{def:n2}Fix $\lambda,\gamma>0$ and $T>0$, and in~\eqref{Hchain} let $\kappa=\lambda J\sqrt n$, $g^2=\gamma J\kappa$ and $M=\lceil4\kappa T\rceil$. There is $c>0$, depending on $\lambda$, $\gamma$ and $JT$ only, such that for all large $n$ and every outer spin $a$
+\[
+ \N(X_a(T))\ge cn .
+\]
+\end{theorem}
+
+Here $\norm H\le nJ+g+\kappa M=O(nJ)$, and there are $n+1+M=n+O(\sqrt n)$ spins. The bonds of the chain have strength of order $J\sqrt n$, and spin~$0$ is coupled to $n$ others, so this is not a system in which every spin has bounded total coupling. If the bath consists of fermion modes, all couplings can be bounded and spin~$0$ is the only mode with a large sum of squared couplings (Corollary~\ref{cor:blocks}).
+
+The order $\sqrt n$ is attained by one central spin with a transverse field (Proposition~\ref{prop:lower}), so it cannot be lowered. The bound on the dimension cannot be dropped either: there are centres of dimension $D\le\sqrt n$ with $\N(X_a(t))$ of order at least $\sqrt n\,D/\log D$ (Proposition~\ref{prop:growth}), so the factor $D$ in Theorem~\ref{thm:any} is sharp up to logarithms. The assumption that $H$ does not depend on time cannot be dropped: one pulse on the central spin makes $\N(X_a(t))$ equal to $n$ (Proposition~\ref{prop:pulse}). Figure~\ref{fig:main} shows the two behaviours.
+
+\begin{figure}[ht]\centering\input{figs/main}\caption{Size of $X_a(t)$ on the uniform star, computed exactly. Three constant transverse fields at $t=1/J$ against one $\pi/2$ pulse at $t=\pi/2J$. At $n=8192$ the three constant fields give $0.115\sqrt n$, $0.84\sqrt n$ and $0.49\sqrt n$, the pulse gives $8192$.}\label{fig:main}\end{figure}
+
+\subsection*{What was known}
+That a central spin with time-dependent control can act on all the others at once is the idea of the fan-out gate~\cite{HS}. Fenner gave a time-independent Hamiltonian that implements it, with couplings between every pair of qubits~\cite{Fenner}, and Fenner and Wosti determined which such couplings work~\cite{FW}. Guo et al.\ implement fan-out fast with power-law interactions and a sequence of operations~\cite{Guo}, and Yin shows how much faster computation can be with programmable time-dependent all-to-all couplings~\cite{Yin}. Chen and Lucas bound operator growth on general graphs by sums over paths~\cite{ChenLucas}; such bounds hold equally for time-dependent couplings and therefore cannot give Theorems~\ref{thm:any} and~\ref{thm:ind}. Fast scrambling has been found numerically in a chain with an added all-to-all interaction~\cite{BBKGS,LCL}, and Szabo and Trivedi study a chain coupled to a central qubit by one term involving all its sites~\cite{ST}. We have not found Theorems~\ref{thm:any}, \ref{thm:ind} or~\ref{thm:chain} in the literature.
+
+Section~\ref{sec:size} defines the size and reduces it to a question about the central system alone. Section~\ref{sec:star} treats the uniform star, where everything can be computed. Section~\ref{sec:ind} proves Theorem~\ref{thm:ind}, Section~\ref{sec:any} proves Theorem~\ref{thm:any}, Section~\ref{sec:pulse} treats the pulse, Section~\ref{sec:clock} the clock and Section~\ref{sec:chain} the chain. Sections~\ref{sec:compute} to~\ref{sec:open} are on computation, experiment and open questions. The notation is listed after the references.
+
+\section{Size, and the reduction to the centre}\label{sec:size}
+\leavevmode\phantomsection\label{def:n3}Let $\norm\cdot$ be the operator norm and $\norm{A}_2=(\Tr A^\dagger A/\dim)^{1/2}$ the normalized Hilbert--Schmidt norm, so that $\norm A_2\le\norm A$.
+
+\begin{definition}\label{def:size}
+Let $E_b$ be the average over the Pauli group of outer spin $b$, $E_bO=\frac14\sum_{P\in\{1,X_b,Y_b,Z_b\}}POP$. The \emph{weight} of $O$ on spin $b$ is $w_b(O)=\norm{O-E_bO}_2^2$, and the \emph{size} is $\N(O)=\sum_{b=1}^nw_b(O)$.
+\end{definition}
+
+If $O$ is unitary and is expanded in products of Pauli matrices, the squares of the coefficients are probabilities, $w_b$ is the probability that the product acts on spin $b$, and $\N$ is the mean number of outer spins on which it acts (Figure~\ref{fig:weight}).
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=8mm,y=8mm,every node/.style={font=\footnotesize}]
+\foreach \y/\s/\p in {3/{X,1,1,1,1,1,1}/{$t=0$: size $1$},2/{X,1,Z,1,1,1,1}/{one string of a later operator: size $2$},1/{Y,Z,1,Z,Z,1,Z}/{another: size $5$},0/{Y,Z,Z,Z,Z,Z,Z}/{full: size $7$}}{
+ \foreach \c [count=\i] in \s {\node[draw,minimum size=6.4mm,inner sep=0pt] at (\i,\y) {\if1\c{}\else{$\c$}\fi};}
+ \node[anchor=west] at (8,\y) {\p};}
+\foreach \i/\l in {1/a,2/2,3/3,4/4,5/5,6/6,7/7}{\node at (\i,3.75) {$\l$};}
+\end{tikzpicture}
+\caption{Pauli strings on seven outer spins; an empty box is the identity. $X_a(t)$ is a superposition of strings, and $\N$ is the average number of filled boxes.}\label{fig:weight}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:x}Every $Z_b$ commutes with $H$. So $Z_a(t)=Z_a$, and in the basis $z\in\{\pm1\}^n$ of the outer spins $H$ acts on $\C^D$ as $K+\sum_g x_gM_g+\sum_ad_az_a$, where $x_g=\sum_{a\in G_g}c_az_a$. Write $U(N)=e^{-\ii t(K+N)}$.
+
+\begin{lemma}\label{lem:sector}
+Fix $a\in G_g$, \leavevmode\phantomsection\label{def:n4}let $y$ be the other outer spins and $\xi=\sum_h\bigl(\sum_{b\in G_h,\,b\ne a}c_by_b\bigr)M_h$. Then
+\[
+ X_a(t)=e^{-2\ii td_a}\,|\dn\rangle\langle\up|_a\otimes W(y)+\text{adjoint},\qquad W(y)=U(\xi-c_aM_g)^\dagger\,U(\xi+c_aM_g),
+\]
+$Y_a(t)$ has the same form up to a factor $\pm\ii$, $w_a(X_a(t))=1$, and for $b\ne a$
+\begin{equation}\label{wb}
+ w_b(X_a(t))=\tfrac14\,\E_y\,\norm{W(y_b=1)-W(y_b=-1)}_2^2 ,
+\end{equation}
+the expectation being over independent uniform signs.
+\end{lemma}
+\begin{proof}
+$X_a(t)=e^{\ii tH}X_ae^{-\ii tH}$ takes a state with $z_a=1$ to one with $z_a=-1$, and there it applies to the central system the evolution with $z_a=1$ followed by the inverse evolution with $z_a=-1$. This gives the formula. The operator has no part that is the identity on spin $a$, so $w_a=1$. It is diagonal in $y$, so $E_b$ replaces $W$ by its mean over $y_b=\pm1$, which leaves $\frac12(W(y_b=1)-W(y_b=-1))$ multiplied by $Z_b$.
+\end{proof}
+
+So the question is how much the echo operator $W$ of the centre changes when one of the other spins is flipped. A flip moves $\xi$ by $2c_bM_h$ (Figure~\ref{fig:line}), while $\xi$ itself is a sum of about $n$ random terms.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
+\draw[->] (-6,0) -- (6.2,0) node[right] {$x$};
+\foreach \x in {-5,-4,-3,-2,-1,0,1,2,3,4,5}{\draw (\x,0.08) -- (\x,-0.08);}
+\fill (1,0) circle (2.2pt) node[above=2pt] {$x'$};
+\fill[red!75!black] (2,0) circle (2.2pt) node[above=2pt] {$x'+c_b$};
+\fill[red!75!black] (0,0) circle (2.2pt) node[above=2pt] {$x'-c_b$};
+\draw[<->] (0,-1.0) -- (2,-1.0) node[midway,below] {flip of spin $b$};
+\draw[dashed] (-1.2,0.75) rectangle (0.9,-0.75);
+\node at (-3.9,0.75) {window of the small-ball bound};
+\draw[->] (-2.2,0.55) -- (-1.25,0.25);
+\end{tikzpicture}
+\caption{The field $x'$ made by the other $n-2$ spins is spread over a range of order $J\sqrt n$, so it lies in any given window of width of order $J$ with probability of order $1/\sqrt n$. A flip moves it by $2|c_b|\le2J$.}\label{fig:line}
+\end{figure}
+
+\begin{figure}[ht]\centering\input{figs/field}\caption{The law of the field for $n=100$ equal couplings.}\label{fig:field}\end{figure}
+\begin{figure}[ht]\centering\input{figs/window}\caption{The probability of the window $|x|\le 2J$ for even $n$ decreases like $1/\sqrt n$. The dashed line is the normal approximation for three points of the lattice of spacing $2J$.}\label{fig:window}\end{figure}
+
+The only fact about random signs that we use is the Littlewood--Offord inequality of Erd\H{o}s~\cite{Erdos}: if $x=\sum_{i=1}^my_ic_i$ with $|c_i|\ge\kappa J$, then $\Pr(x\in I)\le C_0/\sqrt m$ for every interval $I$ of length $J$, with $C_0$ depending only on $\kappa$. Figures~\ref{fig:field} and~\ref{fig:window} show the law of $x$ for equal couplings.
+
+\section{The uniform star}\label{sec:star}
+\leavevmode\phantomsection\label{def:star}Take one central spin, all $c_b=J$, and $K=h X_0$ with $X_0,Y_0,Z_0$ the Pauli matrices of the centre: $H=JZ_0\sum_bZ_b+hX_0$. The centre sees the field $(h,0,x)$ with $x=J\sum_bz_b$, and $U(x)$ is a rotation about the axis along this field. The axis depends on $x$ only when $|x|$ is comparable with $h$ (Figure~\ref{fig:axis}). Far from there a flip of one spin hardly tilts it, and this is why one spin has little influence on $W$ (Figure~\ref{fig:change}).
+
+\begin{figure}[ht]\centering\input{figs/axis}\caption{The $z$ component of the rotation axis of the central spin. It changes appreciably only in the window $|x|\lesssim h$.}\label{fig:axis}\end{figure}
+\begin{figure}[ht]\centering\input{figs/change}\caption{The change of $W$ under one flip, as a function of the field of the other spins, $t$ fixed. With a constant field, here at $Jt=1$, it is concentrated near $x'=0$ and decays like $1/x'^2$. With a pulse it equals $\sin^4(Jt)$ everywhere.}\label{fig:change}\end{figure}
+
+Since $x'$ takes the values $J(2j-(n-2))$ with binomial weights, \eqref{wb} gives
+\[
+ \N(X_a(t))=1+(n-1)\sum_{j=0}^{n-2}\binom{n-2}{j}2^{-(n-2)}\,\tfrac14\norm{\Delta W(x'_j)}_2^2,
+\]
+with $\Delta W(x')=W(x'+J)-W(x'-J)$. This costs a number of operations proportional to $n$, against $2^n$ for the full problem, and it is how Figures~\ref{fig:main}, \ref{fig:strength} and~\ref{fig:time} were made.
+
+\begin{proposition}\label{prop:lower}
+For $h=J$ and every even $n\ge4$, $\N(X_a(1/J))\ge1+0.35\sqrt n$. The same holds after adding any number of further central spins, with arbitrary fields and couplings.
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{def:n5}Put $\theta=\frac12\Tr\bigl(W(x'+J)^\dagger W(x'-J)\bigr)$ at $x'=0$, a number that involves only the rotations for $x=0,\pm2J$. A direct computation at $t=1/J$ gives $\theta=-0.0068\dots$. With further central spins $W$ is a tensor product and the corresponding overlap is a product $\theta\prod_{\ell\ge2}\theta_\ell$ with $\theta_\ell\in[-1,1]$, so $w_b\ge\Pr(x'=0)\cdot\frac14(2-2|\theta|)$. For even $n$, $\Pr(x'=0)=\binom{n-2}{n/2-1}2^{-(n-2)}\ge(2(n-2))^{-1/2}$. So $\sum_{b\ne a}w_b\ge (n-1)(1-|\theta|)/(2\sqrt{2(n-2)})\ge0.35\sqrt n$.
+\end{proof}
+
+\begin{figure}[ht]\centering\input{figs/strength}\caption{Size divided by $\sqrt n$ at $t=1/J$ against the strength of the constant transverse field. It is largest for fields comparable with $J$, and nowhere grows with $n$.}\label{fig:strength}\end{figure}
+\begin{figure}[ht]\centering\input{figs/time}\caption{Size against time for $n=100$. With one pulse at time $t/2$ it is $1+99\sin^4(Jt)$. With a constant field it stays far below.}\label{fig:time}\end{figure}
+
+\section{Independent central spins}\label{sec:ind}
+Here the centre consists of spins that do not interact with one another. Each then precesses about its own field, and the change of its echo under a flip can be bounded directly in terms of that field.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ind}]
+In the sector $z$ the Hamiltonian is $\sum_\ell\xi_\ell(z)\cdot\sigma_\ell+\sum_ad_az_a$ with $\xi_\ell(z)=f_\ell+\sum_az_ac_{\ell a}$. Fix $a$, \leavevmode\phantomsection\label{def:n6}let $y$ be the other outer spins and $\xi_\ell=f_\ell+\sum_{b\ne a}y_bc_{\ell b}$. \leavevmode\phantomsection\label{def:V}With $U(\xi)=e^{\ii t\xi\cdot\sigma}$, $X_a(t)$ has the form of Lemma~\ref{lem:sector} with
+\[
+ V=\bigotimes_\ell V_\ell(\xi_\ell),\qquad V_\ell(\xi)=U(\xi+c_{\ell a})\,U(\xi-c_{\ell a})^\dagger
+\]
+in place of $W$, up to the orientation of $t$, and \eqref{wb} holds with $V$. The $V_\ell$ lie in ${\rm SU}(2)$, so the numbers $\theta_\ell=\tfrac12\Tr(V_\ell^\dagger V_\ell')$ are real and in $[-1,1]$, and $\norm{\otimes V_\ell-\otimes V_\ell'}_2^2=2-2\prod_\ell\theta_\ell\le\sum_\ell(2-2\theta_\ell)$. So it is enough to treat one central spin. We drop the index $\ell$, write $J$ and $\tau$ for $J_\ell$ and $J_\ell|t|$, and bound
+\[
+ \eta=\norm{V(\xi+c_b)-V(\xi-c_b)},\qquad \xi=f+\sum_{b'\ne a,b}y_{b'}c_{b'} .
+\]
+Write \leavevmode\phantomsection\label{def:n7}$\partial_uU(\xi)\,U(\xi)^\dagger=\ii t\,(\mathcal R(\xi)u)\cdot\sigma$. Here $\mathcal R(\xi)$ is the average over $s\in[0,t]$ of the rotations that take $u\cdot\sigma$ to $e^{\ii s\xi\cdot\sigma}(u\cdot\sigma)e^{-\ii s\xi\cdot\sigma}$, so $\norm{\mathcal R}\le1$ and $\mathcal R$ changes at most at the rate $|t|$ with $\xi$. With $\mathcal R_\pm=\mathcal R(\xi\pm c_a)$,
+\begin{equation}\label{dV}
+ \partial_uV=\ii t\Bigl(\bigl((\mathcal R_+-\mathcal R_-)u\bigr)\cdot\sigma\,V+\bigl[(\mathcal R_-u)\cdot\sigma,V\bigr]\Bigr).
+\end{equation}
+
+First, $\eta\le\min(12\tau^2,2)$. Indeed $\norm{\mathcal R_+-\mathcal R_-}\le2\tau$ and $\norm{V-1}\le2\tau$, so \eqref{dV} gives $\norm{\partial_uV}\le6t^2J|u|$, and we integrate from $\xi-c_b$ to $\xi+c_b$.
+
+Second, $\eta\le8(1+8\tau)J/|\xi|$ if $|\xi|\ge4J$. Take $\xi'$ on the segment from $\xi-c_b$ to $\xi+c_b$ and \leavevmode\phantomsection\label{def:n8}put $G_\pm=\xi'\pm c_a$, so that $|G_\pm|\ge|\xi|/2$. \leavevmode\phantomsection\label{def:n9}Write $\mathcal R(G)=P_G+S_G$, where $P_G$ is the projection on the line of $G$; the remaining part comes from rotating components, and $\norm{S_G}\le1/(|G||t|)$. The unit vectors along $G_+$ and $G_-$ differ by at most $8J/|\xi|$. Hence $\norm{\mathcal R_+-\mathcal R_-}\le8J/|\xi|+4/(|\xi||t|)$, with $\mathcal R_\pm$ now taken at $\xi'$. In the commutator, the part with $S_{G_-}$ is at most $2\cdot(2|u|/|\xi||t|)\cdot2\tau=8J|u|/|\xi|$. The part with $P_{G_-}$ is a multiple, at most $|u|$, of $[\hat G_-\cdot\sigma,V]$. As $\hat G_\pm\cdot\sigma$ commutes with $U(G_\pm)$,
+\[
+ [\hat G_-\cdot\sigma,V]=[(\hat G_--\hat G_+)\cdot\sigma,U(G_+)]\,U(G_-)^\dagger ,
+\]
+of norm at most $16J/|\xi|$. So $\norm{\partial_uV}\le(32\tau+4)|u|/|\xi|$, and integration gives the claim.
+
+\leavevmode\phantomsection\label{def:n10}Put $\mathcal A=\min(12\tau^2,2)$ and $\mathcal B=8(1+8\tau)$. Then $\eta\le\min(\mathcal A,\mathcal BJ/|\xi|)$ for every $\xi$, because $\mathcal BJ/|\xi|\ge2$ when $|\xi|<4J$. Suppose first $\kappa n\ge12$. Some coordinate $e$ has $|e\cdot c_{b'}|\ge\kappa J/\sqrt3$ for at least $\kappa n/6$ indices $b'\ne a,b$. By Erd\H{o}s's inequality applied to these terms, with the others fixed,
+\[
+ \Pr(|\xi|\le r)\le\Pr(|e\cdot\xi|\le r)\le C_1r/(J\sqrt n)\qquad(r\ge J),
+\]
+with $C_1$ depending only on $\kappa$. Therefore
+\[
+ \E\,\eta^2\le\int_0^{\mathcal A^2}\Pr\bigl(|\xi|<\mathcal BJ/\sqrt x\bigr)\diff x\le\int_0^{\mathcal A^2}\frac{C_1\mathcal B\diff x}{\sqrt{nx}}=\frac{2C_1\mathcal A\mathcal B}{\sqrt n} .
+\]
+(For $x$ so large that $\mathcal BJ/\sqrt x<J$ use the bound at $r=J$; here $\mathcal B\ge8$ and $x\le4$, so this does not occur.) Summing $\tfrac14\E\,\eta^2$ over $b$ and then over the central spins, with $\sum_\ell J_\ell^2\le J^2$, gives the theorem. If $\kappa n<12$, \leavevmode\phantomsection\label{def:n11}use $\eta^2\le\mathcal A^2$, which suffices since $n$ is bounded.
+\end{proof}
+
+\section{Any central system}\label{sec:any}
+Now $K$ is arbitrary and the centre may consist of many strongly interacting parts, so there is no axis to follow. What survives is this: along a line in the space of couplings, a time-averaged observable cannot oscillate much in total. Measured in trace norm, the total is at most of order $D^2$. The proof counts two things with B\'ezout's theorem.
+
+\leavevmode\phantomsection\label{def:avg}For Hermitian $N$ and $A$ on $\C^D$ and $t\ne0$ let $\bar N_t=\frac1t\int_0^te^{-\ii sA}Ne^{\ii sA}\diff s$. Let $\norm{\cdot}_1$ be the trace norm, and for a matrix function $F$ on an interval let $\TV(F)$ be its total variation in this norm.
+
+\subsection*{Two counts} Call a pair $(A,M)$ of Hermitian matrices \emph{generic} if $A+xM$ has simple spectrum for every real $x$ and the polynomial $p(x,\lambda)=\det(A+xM-\lambda)$ is irreducible. Generic pairs are dense: matrices with a repeated eigenvalue form a set of codimension three, which a generic line misses, and irreducibility fails only on an algebraic subset. For a generic pair \leavevmode\phantomsection\label{def:n12}let $E_j(x)$ and $v_j(x)$, $j=1,\dots,D$, be the eigenvalues and unit eigenvectors, smooth in $x$ with $v_j^\dagger\dot v_j=0$ (Figure~\ref{fig:levels}). So $\int\norm{\dot v_j}\diff x$ is the length of the curve that the eigenvector traces in projective space.
+
+\begin{figure}[ht]\centering\input{figs/levels}\caption{Eigenvalues of $K+xM$ for a random $K$ with $D=4$.}\label{fig:levels}\end{figure}
+
+\begin{lemma}\label{lem:count}
+For every generic pair with $D\ge2$,
+\begin{gather*}
+ \text{\rm(a)}\quad\sum_{j=1}^D\int_{-\infty}^\infty\norm{\dot v_j(x)}\diff x\le2D\Bigl(\frac{\Gamma(D-\frac12)}{\Gamma(D-1)}\Bigr)^{2}\le2D(D-1),\\
+ \text{\rm(b)}\quad\sum_{j\ne k}\#\{x:E_j(x)-E_k(x)=c\}\le D(D-1)\quad(c\ne0).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+(a) \leavevmode\phantomsection\label{def:n13}Let $u,w$ be the first two columns of a Haar distributed unitary matrix, $H=uu^\dagger-ww^\dagger$, and $f_j(x)=v_j^\dagger Hv_j=|u^\dagger v_j|^2-|w^\dagger v_j|^2$. Since $\operatorname{adj}(A+xM-E_j)=\prod_{k\ne j}(E_k-E_j)\,v_jv_j^\dagger$, the zeros of $f_j$ are the $x$ for which the point $(x,E_j(x))$ lies on the curve $p=0$ and also on the curve $q=0$,
+\leavevmode\phantomsection\label{def:qsec}where
+\[
+ q(x,\lambda)=\Tr\bigl(\operatorname{adj}(A+xM-\lambda)H\bigr)
+\]
+has degree at most $D-1$. For almost every $H$, $q$ is not identically zero, so it shares no component with the irreducible curve $p=0$ of degree $D$. By B\'ezout's theorem~\cite[Ch.~5]{Fulton} there are at most $D(D-1)$ common points, and different pairs $(j,x)$ give different points. So the functions $f_j$ have at most $D(D-1)$ zeros altogether (Figure~\ref{fig:crossings}).
+
+Now average over $H$. Fix $x$ and $j$, \leavevmode\phantomsection\label{def:n14}put $s=\norm{\dot v_j}$, and \leavevmode\phantomsection\label{def:n15}write $z$ for the components of $v_j$ in a basis that begins with $u,w$. Then $z$ is uniformly distributed on the unit sphere of $\C^D$, and the direction $e$ of $\dot v_j$ is uniformly distributed on the unit sphere orthogonal to $z$. Let $D\ge3$; for $D=2$ the zeros are the crossings of the curve with a random great circle of the Bloch sphere, with the same result. The density of $f_j$ at zero is $(D-1)/2$. On $f_j=0$ put $r=|z_1|=|z_2|$. The vector $\alpha=(z_1,-z_2,0,\dots,0)$, which represents $Hv_j$, is then orthogonal to $z$ and has length $\sqrt2\,r$, and $f_j'=2s\Re(\alpha^\dagger e)$. Hence
+\[
+ \E\bigl[|f_j'|\,\big|\,r\bigr]=\frac{2\sqrt2\,s\,r\,\Gamma(D-1)}{\sqrt\pi\,\Gamma(D-\frac12)},\qquad\E\bigl[r\,\big|\,f_j=0\bigr]=\frac{\Gamma(\frac32)\,\Gamma(D-1)}{\sqrt2\,\Gamma(D-\frac12)},
+\]
+the second because $r^2$ has density proportional to $(1-2r^2)^{D-3}$ on $[0,\frac12]$. By the Kac--Rice formula for processes that need not be Gaussian~\cite[Ch.~3]{AW} the mean number of zeros of $f_j$ in an interval $I$ is therefore $c_D\int_I\norm{\dot v_j}\diff x$, where
+\[
+ c_D=\frac{D-1}2\Bigl(\frac{\Gamma(D-1)}{\Gamma(D-\frac12)}\Bigr)^{2}.
+\]
+Summing over $j$ gives $c_D\sum_j\int\norm{\dot v_j}\le D(D-1)$, which is (a). The second inequality is Gautschi's.
+
+(b) If $E_j(x)-E_k(x)=c$ then $(x,E_k(x))$ lies on $p(x,\lambda)=0$ and on $p(x,\lambda+c)=0$. These are two irreducible curves of degree $D$, and they differ, since otherwise $p$ would be periodic in $\lambda$. They have the same part of top degree, $\det(xM-\lambda)$, so $D$ of the $D^2$ points that B\'ezout's theorem counts lie at infinity.
+\end{proof}
+
+Up to the constant, (a) is an instance of the classical fact that a real algebraic curve of degree $d$ in projective space has length at most $\pi d$~\cite{EK}: the adjugate sends the curve $p=0$ to a curve of degree at most $D(D-1)$ whose real points are the projectors $P_j=v_jv_j^\dagger$. This gives $\pi D(D-1)/\sqrt2$; the special choice of $H$ uses that the $P_j$ have rank one, and at $D=2$ its bound $\pi$ is attained. The lemma has a consequence outside the present subject. The length of the path of an eigenstate governs the cost of following it~\cite{BKS}. Along a linear interpolation between two Hamiltonians on $\C^D$ whose levels stay distinct, these lengths add up over all $D$ eigenstates to at most $2D(D-1)$, however small the gaps are (it is enough that the pair be a limit of generic ones, since the length over a compact interval of simple spectrum is continuous). The cost itself still depends on the gaps; the length does not.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>=Latex,every node/.style={font=\footnotesize}]
+\draw[thick] (0,0) circle (2.0);
+\draw[dashed] (-2,0) arc (180:360:2 and 0.55);
+\draw[dashed,black!40] (2,0) arc (0:180:2 and 0.55);
+\draw[very thick,red!75!black] (-1.7,-0.9) .. controls (-0.9,0.9) and (-0.1,-1.1) .. (0.5,0.4) .. controls (0.9,1.4) and (1.3,0.9) .. (1.5,1.2);
+\draw[very thick,blue!70!black] (-1.3,1.3) .. controls (0,0.2) and (0.6,1.9) .. (1.0,-0.2) .. controls (1.2,-1.2) and (1.5,-0.9) .. (1.7,-1.0);
+\node[anchor=west] at (2.2,1.2) {$v_1(x)$};
+\node[anchor=west] at (2.2,-1.1) {$v_2(x)$};
+\node[anchor=east] at (-2.1,0) {$v^\dagger Hv=0$};
+\foreach \p in {(-1.19,-0.3),(0.3,-0.05),(1.03,-0.45),(-0.7,0.83)}{\fill \p circle (2pt);}
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:count}(a), schematically. A curve that is long must cross a random quadric often, and B\'ezout's theorem limits the number of crossings.}\label{fig:crossings}
+\end{figure}
+
+Figure~\ref{fig:length} shows that the order $D^2$ in (a) is attained. Take two bundles of $D/2$ parallel levels with slopes $1$ and $-1$, so that all pairs from different bundles meet at different values of $x$, and couple them weakly. Each meeting turns two eigenvectors by a right angle.
+
+\begin{figure}[ht]\centering\input{figs/length}\caption{Total length of the eigenvector curves divided by $D^2$: for random pencils, for the pencil with two bundles of levels, and the bound of Lemma~\ref{lem:count}(a).}\label{fig:length}\end{figure}
+
+\begin{lemma}\label{lem:tv}
+There is an absolute constant $C$ such that for all Hermitian $A,M,N$ on $\C^D$ with $\norm M,\norm N\le1$, all $t$ and all $R>0$, the function $x\mapsto\bar N_t(A+xM)$ satisfies
+\[
+ \TV_{[-R,R]}\le C D^2\log(2+|t|R).
+\]
+\end{lemma}
+
+The point is that $A$ does not appear on the right.
+
+\begin{proof}
+The total variation can only drop under pointwise limits, and $\bar N_t$ is continuous in $(A,M)$, so we may take $(A,M)$ generic. With $P_j=v_jv_j^\dagger$,
+\begin{equation}\label{avg}
+ \bar N_t=\sum_{j,k=1}^D\varphi\bigl(t(E_j-E_k)\bigr)\,P_jNP_k,\qquad\varphi(u)=\int_0^1e^{-\ii su}\diff s .
+\end{equation}
+Figure~\ref{fig:average} shows some entries of such an average. Differentiate in $x$. We have $\norm{P_jNP_k}_1\le1$, $\norm{\sum_k\varphi(t(E_j-E_k))P_k}\le1$ and $\norm{\dot P_j}_1=2\norm{\dot v_j}$. Hence
+\[
+ \Bigl\|\frac{\diff}{\diff x}\bar N_t\Bigr\|_1\le\sum_{j\ne k}\bigl|\partial_x\varphi\bigl(t(E_j-E_k)\bigr)\bigr|+4\sum_j\norm{\dot v_j}.
+\]
+
+\begin{figure}[ht]\centering\input{figs/average}\caption{Entries of the time average $\bar M_1(K+xM)$ for the same example. They settle down at large $|x|$.}\label{fig:average}\end{figure}
+
+The integral of the last sum is at most $8D^2$ by Lemma~\ref{lem:count}(a). For the first, let $n(u)$ be the number of triples $(j,k,x)$ with $j\ne k$, $|x|\le R$ and $t(E_j-E_k)(x)=u$. Changing variables to $u$,
+\[
+ \sum_{j\ne k}\int_{-R}^R\bigl|\partial_x\varphi\bigl(t(E_j-E_k)\bigr)\bigr|\diff x=\int_{-\infty}^\infty|\varphi'(u)|\,n(u)\diff u .
+\]
+Here $n\le D^2$ by Lemma~\ref{lem:count}(b), and $\int n\le4D^2R|t|$ because $|E_j'-E_k'|\le2$. Moreover $|\varphi'(u)|\le\min(\tfrac12,2/|u|)$, which decreases in $|u|$ (Figure~\ref{fig:phi}). So the integral is largest when $n=D^2$ on $|u|\le2R|t|$, and it is at most $CD^2\log(2+R|t|)$.
+\end{proof}
+
+\begin{figure}[ht]\centering\input{figs/phi}\caption{The function $\varphi$ and its derivative. The derivative is not integrable, which is the source of the logarithm.}\label{fig:phi}\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:any}]
+Fix $a\in G_g$ and $b\in G_h$, $b\ne a$, and let $\xi'$ be $\xi$ of Lemma~\ref{lem:sector} without the term of $b$. Put $W(\xi)=U(\xi-c_aM_g)^\dagger U(\xi+c_aM_g)$ and $\Delta=\frac1D\norm{W(\xi'+c_bM_h)-W(\xi'-c_bM_h)}_1$. By Duhamel's formula the derivative of $U(N)$ in the direction $M$ is $-\ii t\,\bar M_t(K+N)\,U(N)$. Hence
+\[
+ \frac{\diff}{\diff s}W(\xi'+sM_h)=\ii t\,U_-^\dagger\bigl(\bar M_{h,t}(K+\xi'+sM_h-c_aM_g)-\bar M_{h,t}(K+\xi'+sM_h+c_aM_g)\bigr)U_+ ,
+\]
+with $U_\pm=U(\xi'+sM_h\pm c_aM_g)$. So $D\Delta$ is at most $|t|$ times the integral over $|s|\le|c_b|$ of the trace norm of the bracket. The two arguments in the bracket differ by $2c_aM_g$. Separate the field of group $g$ in $\xi'$: $\xi'=xM_g+N$, where $x$ is a sum of $c_{b'}y_{b'}$ over $b'\in G_g\setminus\{a,b\}$ and $N$ does not depend on these signs. For fixed $s$ and $N$, the bracket has trace norm at most the total variation of $F(\cdot)=\bar M_{h,t}(K+N+sM_h+\,\cdot\,M_g)$ over $[x-J,x+J]$. Cut the line into intervals of length $J$. A given point of the line lies in the windows of at most three of them, so by Erd\H{o}s's inequality
+\[
+ \E_x\TV_{[x-J,x+J]}F\le\sum_{I}\Pr(x\in I)\,\TV_{I+[-J,J]}F\le\frac{3C_0}{\sqrt{\max(n_g-2,1)}}\,\TV_{[-R,R]}F ,
+\]
+with $R=(n+2)J$. Lemma~\ref{lem:tv} applies with $A=K+N+sM_h$, whatever its size. Hence $\E\,\Delta\le C D\,\tau\log(2+n\tau)/\sqrt{n_g}$. Finally $\norm{\cdot}_2^2$ is at most the operator norm times $\frac1D\norm{\cdot}_1$, so by~\eqref{wb} $w_b\le\frac14\E(2\Delta)$. Sum over the $n-1$ spins $b\ne a$. The case of $Y_a$ is the same. This gives the first of the two bounds in the minimum.
+
+\leavevmode\phantomsection\label{def:wc}For the second, use the group of the flipped spin $b$. For real $c$ put $W_c(\xi)=U(\xi-cM_g)^\dagger U(\xi+cM_g)$, so that $W_0=1$ and $W_{c_a}=W$, and let $P_\pm(c,\xi)=\bar M_{g,-t}(K+\xi\pm cM_g)$. By Duhamel's formula
+\[
+ \frac{\diff}{\diff c}W_c=-\ii t\,\bigl(P_-W_c+W_cP_+\bigr).
+\]
+Put $\xi_\pm=\xi'\pm c_bM_h$ and $\Delta_c=W_c(\xi_+)-W_c(\xi_-)$, so that $\Delta=\frac1D\norm{\Delta_{c_a}}_1$ and $\Delta_0=0$. Then
+\[
+ \begin{aligned}
+ \frac{\diff}{\diff c}\Delta_c={}&-\ii t\,\bigl(P_-(c,\xi_+)\,\Delta_c+\Delta_c\,P_+(c,\xi_+)\bigr)
+ -\ii t\,\bigl(P_-(c,\xi_+)-P_-(c,\xi_-)\bigr)W_c(\xi_-)\\
+ &-\ii t\,W_c(\xi_-)\bigl(P_+(c,\xi_+)-P_+(c,\xi_-)\bigr).
+ \end{aligned}
+\]
+The first term multiplies $\Delta_c$ on each side by the generator of a unitary group, so it does not change the trace norm, and $W_c$ is unitary. Hence $\norm{\Delta_{c_a}}_1$ is at most $|t|$ times the integral over $c$ between $0$ and $c_a$ of $\norm{P_-(c,\xi_+)-P_-(c,\xi_-)}_1+\norm{P_+(c,\xi_+)-P_+(c,\xi_-)}_1$. Now separate the field of group $h$: $\xi'=xM_h+N$, where $x$ is a sum of $c_{b'}y_{b'}$ over $b'\in G_h\setminus\{a,b\}$ and $N$ does not depend on these signs. Each of the two norms is at most the total variation of $\bar M_{g,-t}(K+N\pm cM_g+\,\cdot\,M_h)$ over $[x-J,x+J]$. Erd\H{o}s's inequality, as above, and Lemma~\ref{lem:tv} with observable $M_g$ and line $M_h$ give $\E\,\Delta\le CD\,\tau\log(2+n\tau)/\sqrt{\max(n_h-2,1)}$. Since $n_h/\sqrt{\max(n_h-2,1)}\le\sqrt{3n_h}$, the sum over $b\ne a$ is at most a constant times $D\,\tau\log(2+n\tau)\sum_h\sqrt{n_h}$.
+\end{proof}
+
+Figure~\ref{fig:change4} shows the change of $W$ for one centre with four levels.
+
+\begin{figure}[ht]\centering\input{figs/change4}\caption{The change of $W$ under one flip for a centre with four levels. It is visible only for moderate $x'$, where levels of $K+x'M$ can come close to one another; a longer time makes it larger.}\label{fig:change4}\end{figure}
+\begin{figure}[ht]\centering\input{figs/largest}\caption{The largest size found over $80$ random choices of $K$ of norm between $0.3J$ and $100J$. Each curve follows $\sqrt n$; at $n=4096$ the ratios are $1.22$, $0.68$ and $0.46$ for $D=2,4,6$.}\label{fig:largest}\end{figure}
+\begin{figure}[ht]\centering\input{figs/histogram}\caption{The distribution of $\N/\sqrt n$ over the same choices. Size $n$ would be at $64$; no choice of $K$ exceeds $1.3$.}\label{fig:histogram}\end{figure}
+
+By Proposition~\ref{prop:growth} the factor $D$ cannot be improved by more than logarithms. Figures~\ref{fig:largest} and~\ref{fig:histogram} show that random choices of $K$ are far from the worst case. Figure~\ref{fig:tv} shows how the pieces of the proof fit together, and Figure~\ref{fig:groups} the case of several coupling operators.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize,align=center},box/.style={draw,rounded corners,inner sep=4pt,text width=36mm},>=Latex]
+\node[box] (r) at (0,0) {B\'ezout: two curves meet in boundedly many points};
+\node[box] (b) at (4.6,0) {Crofton: eigenvectors have total length $\le CD^2$};
+\node[box] (t) at (9.2,0) {variation of $\bar N_t$ at most $CD^2\log$ in trace norm, for every $K$};
+\node[box] (e) at (2.3,-1.9) {Erd\H{o}s: the field is in a given window with probability $\lesssim n^{-1/2}$};
+\node[box] (w) at (7.6,-1.9) {one flip changes $W$ by $\lesssim\log n/\sqrt n$ on average};
+\node[box] (s) at (7.6,-3.6) {$\N\lesssim\sqrt n\log n$};
+\draw[->] (r) -- (b); \draw[->] (b) -- (t); \draw[->] (t) -- (w); \draw[->] (e) -- (w); \draw[->] (w) -- (s);
+\end{tikzpicture}
+\caption{The proof of Theorem~\ref{thm:any}.}\label{fig:tv}
+\end{figure}
+
+\begin{figure}[ht]\centering\input{figs/groups}\caption{Exact size for a random centre with $D=4$ and one, two and three coupling operators, spins divided equally among them. The sizes stay far below $\sqrt n$ for this choice of $K$.}\label{fig:groups}\end{figure}
+
+\section{One pulse}\label{sec:pulse}
+The two theorems need $H$ to be independent of time. Figure~\ref{fig:protocols} shows the two protocols that we compare.
+
+\begin{proposition}\label{prop:pulse}
+\leavevmode\phantomsection\label{def:n16}Let $H_0=Z_0\sum_{b=1}^nc_bZ_b$. Evolve with $H_0$ for a time $t/2$, rotate the central spin by $R=e^{-\ii\pi Y_0/4}$, and evolve with $H_0$ for a time $t/2$. Then for every outer spin $a$
+\[
+ \N(X_a(t))=1+\sin^2(c_at)\sum_{b\ne a}\sin^2(c_bt).
+\]
+In particular if all $c_b=J$ then $\N=1+(n-1)\sin^4(Jt)$, and at $t=\pi/2J$ the operator $X_a(t)$ is a single product of Pauli matrices which acts on all $n$ outer spins and on the centre.
+\end{proposition}
+\begin{proof}
+On the states with $Z_b=z_b$ the evolution is $U(x)=e^{-\ii txZ_0/2}Re^{-\ii txZ_0/2}$ with $x=\sum_bc_bz_b$, and by the argument of Lemma~\ref{lem:sector} $X_a(t)$ flips $z_a$ and acts on the centre by $V(z)=U(x')^\dagger U(x)$ with $x'=x-2c_az_a$. \leavevmode\phantomsection\label{def:n17}Put $\theta=c_atz_a$, so that $e^{\ii t(x'-x)Z_0/2}=e^{-\ii\theta Z_0}$. Then
+\[
+ V(z)=e^{\ii tx'Z_0/2}R^\dagger e^{-\ii\theta Z_0}Re^{-\ii txZ_0/2}
+ =e^{\ii txZ_0/2}\,e^{-\ii\theta Z_0}\,e^{\ii\theta X_0}\,e^{-\ii txZ_0/2},
+\]
+since $R^\dagger Z_0R=-X_0$. Moving the outer rotations about $Z_0$ inside gives
+\[
+ V(z)=e^{-\ii\theta Z_0}\,e^{\ii\theta\,(X_0\cos tx-Y_0\sin tx)} .
+\]
+A flip of $b\ne a$ changes $tx$ by $\pm2c_bt$, so $\norm{V(y_b=1)-V(y_b=-1)}_2=2|\sin(c_at)\sin(c_bt)|$, whatever the other spins are. Then \eqref{wb} gives the formula. If all $c_b=J$ and $Jt=\pi/2$ then $V(z)=Z_0\,(X_0\cos tx-Y_0\sin tx)$ with $tx=\frac\pi2\sum_bz_b$, which is a constant multiple of $Y_0\prod_bz_b$ for even $n$ and of $X_0\prod_bz_b$ for odd $n$.
+\end{proof}
+
+Figure~\ref{fig:string} shows the resulting string. Figure~\ref{fig:angle} shows what rotations by other angles do, and Figure~\ref{fig:unequal} checks the formula for unequal couplings.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize},box/.style={draw,minimum height=6mm,inner sep=4pt}]
+\draw (0,1) node[left] {centre} -- (10,1);
+\draw (0,0) node[left] {outer spins} -- (10,0);
+\node[box,minimum height=16mm,fill=white] at (2.5,0.5) {$e^{-\ii tH_0/2}$};
+\node[box,fill=red!12] at (5,1) {$R$};
+\node[box,minimum height=16mm,fill=white] at (7.5,0.5) {$e^{-\ii tH_0/2}$};
+\draw (0,-1.4) node[left] {centre} -- (10,-1.4);
+\draw (0,-2.4) node[left] {outer spins} -- (10,-2.4);
+\node[box,minimum height=16mm,minimum width=62mm,fill=blue!8] at (5,-1.9) {$e^{-\ii t(H_0+hX_0)}$};
+\node at (10.9,0.5) {size $\sim n$};
+\node at (10.9,-1.9) {size $\lesssim\sqrt n$};
+\end{tikzpicture}
+\caption{The two protocols compared in this paper: a rotation of the centre in the middle of the evolution, and a constant field on the centre during all of it.}\label{fig:protocols}
+\end{figure}
+
+\begin{figure}[ht]\centering\input{figs/angle}\caption{The size after one rotation of angle $\alpha$ about $Y_0$ at half time. The full effect needs $\alpha=\pi/2$.}\label{fig:angle}\end{figure}
+\begin{figure}[ht]\centering\input{figs/unequal}\caption{Unequal couplings, $n=14$: the weight on each spin against its coupling, computed by summing over all sectors. With the pulse it equals the product formula of Proposition~\ref{prop:pulse} to machine precision.}\label{fig:unequal}\end{figure}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=9mm,y=9mm,every node/.style={font=\footnotesize}]
+\node[draw,circle,fill=black!8,inner sep=2pt] (c) at (0,0) {$Y_0$};
+\foreach \i/\ang/\l in {1/90/{Y_a},2/45/Z,3/0/Z,4/315/Z,5/270/Z,6/225/Z,7/180/Z,8/135/Z}{
+ \node[draw,circle,inner sep=1pt,minimum size=7mm] (s\i) at (\ang:2) {$\l$}; \draw (c) -- (s\i);}
+\end{tikzpicture}
+\caption{The image of $X_a$ at $t=\pi/2J$ for even $n$, here $n=8$: a single string that fills every site.}\label{fig:string}
+\end{figure}
+
+\begin{corollary}
+Under the assumptions of Theorem~\ref{thm:any} with $r=1$, suppose that for some time $T$ the operator $e^{-\ii TH}$, preceded and followed by any unitaries that act on the centre and on each outer spin separately, carries $X_a$ to an operator of size at least $n/2$. Then $JT\ge c\sqrt n/(D\log n)$ for $n\ge3$, with $c>0$ depending only on $\kappa$.
+\end{corollary}
+\begin{proof}
+A unitary on spin $a$ turns $X_a$ into a combination $\alpha X_a+\beta Y_a+\gamma Z_a$ with $\alpha^2+\beta^2+\gamma^2=1$, whose weight on $b\ne a$ after time $T$ is $(\alpha^2+\beta^2)\,w_b(X_a(T))$, and the other one-site unitaries do not change weights. So Theorem~\ref{thm:any} gives $n/2\le1+CD\tau\log(2+n\tau)\sqrt n$ with $\tau=JT$. The fan-out gate controlled by spin $a$ carries $X_a$ to an operator of size $n$.
+\end{proof}
+
+With the pulse the same is done at $T=\pi/2J$. A real pulse is a strong field for a short time. Add $hY_0$ to $H_0$ for a time $\pi/4h$. If all $c_b=J$ and $h=\varepsilon nJ$, the norm of the Hamiltonian is at most $\sqrt{1+\varepsilon^2}\,nJ$ at all times, so it stays proportional to the number of spins. The error in $R$ on the sector $x$ is at most $\pi|x|/4h$, with $\E x^2=nJ^2$. Following it through $V$, the root of the weight on each outer spin $b\ne a$ changes by at most $C(1+J|t|)/(\varepsilon\sqrt n)$, so at $Jt=\pi/2$ the size is still $n(1-O(1/\varepsilon\sqrt n))$. Figure~\ref{fig:finite} shows this.
+
+\begin{figure}[ht]\centering\input{figs/finite}\caption{Size after a pulse of finite strength $h$ lasting $\pi/4h$. Already $h=0.1\,nJ$ gives more than $0.999n$ at $n=4096$.}\label{fig:finite}\end{figure}
+
+A field of strength $h\ll J\sqrt n$ is not a pulse, since the field made by the outer spins then exceeds it in most sectors. Figure~\ref{fig:quarter} shows the time a constant field needs to reach a quarter of the spins.
+
+\begin{figure}[ht]\centering\input{figs/quarter}\caption{The first time at which the size reaches $n/4$, searched on a logarithmic grid of times. The pulse needs a time independent of $n$; with a constant field the time grows, in agreement with the corollary.}\label{fig:quarter}\end{figure}
+
+\section{A clock in the centre}\label{sec:clock}
+A pulse needs an experimenter who knows the time. A large enough centre can keep the time itself, in the way of the autonomous clocks of Woods, Silva and Oppenheim~\cite{WSO}. Here the clock is not even set: it starts in the maximally mixed state, like everything else.
+
+\leavevmode\phantomsection\label{def:clock}Let $D=\lceil n^{1/2+\varepsilon}\rceil$ and $L=\lceil n^{1/2+\varepsilon/2}\rceil$. The centre is a clock with levels $|0\rangle,\dots,|D-1\rangle$ times one spin. Let $\Omega=4J$, $\hat\jmath|j\rangle=j|j\rangle$, $\Lambda_{jk}=\frac\Omega8\max(0,1-|j-k|/L)$, and
+\begin{equation}\label{Hclock}
+ H=\Omega\hat\jmath+\Lambda\,Y_0+Z_0\,J\sum_{b=1}^nZ_b .
+\end{equation}
+Identify $|j\rangle$ with the function $e^{\ii j\theta}$ on the circle. Then $\Lambda$ is multiplication by $\Lambda(\theta)=\frac\Omega8F_L(\theta)$, where $F_L\ge0$ is the Fej\'er kernel of integral $2\pi$, compressed to the span of $e^{\ii j\theta}$, $0\le j<D$. The function $\Lambda(\theta)$ is a narrow bump at $\theta=0$ (Figure~\ref{fig:bump}).
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>=Latex,every node/.style={font=\footnotesize}]
+\draw[thick] (0,0) circle (1.6);
+\draw[very thick,red!75!black] plot[domain=-28:28,samples=60] ({(1.6+1.0*exp(-(\x/9)*(\x/9)))*cos(\x)},{(1.6+1.0*exp(-(\x/9)*(\x/9)))*sin(\x)});
+\draw[->] (105:1.9) arc (105:60:1.9);
+\node[anchor=south] at (85:2.0) {$\dot\theta=\Omega$};
+\fill (150:1.6) circle (2.4pt) node[anchor=east] {clock at an unknown $\theta$};
+\node[anchor=west] at (2.7,0) {$\Lambda(\theta)$: the pulse sits here};
+\end{tikzpicture}
+\caption{The clock of Section~\ref{sec:clock}. Its position goes round once in the time $2\pi/\Omega=\pi/2J$, and the central spin is rotated while the position passes the bump.}\label{fig:bump}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clock}]
+The norm is at most $nJ+\Omega D+\norm \Lambda=(1+o(1))nJ$. In the sector with outer field $x=J\sum_bz_b$ \leavevmode\phantomsection\label{def:n18}let $H_D=\Omega\hat\jmath+\Lambda Y_0+xZ_0$, and \leavevmode\phantomsection\label{def:n19}let $H_\infty=-\ii\Omega\partial_\theta+\Lambda(\theta)Y_0+xZ_0$ on $L^2(\text{circle})\otimes\C^2$. If $P$ is the projection on the span of the first $D$ exponentials then $H_D=PH_\infty P$. \leavevmode\phantomsection\label{def:n20}Put $T=2\pi/\Omega=\pi/2J$.
+
+\emph{The clock without a boundary.} One checks that $(e^{-\ii sH_\infty}\psi)(\theta)=U(s,\theta)\,\psi(\theta-\Omega s)$, where $U(s,\theta)$ is the ordered exponential of $-\ii\int_0^s\bigl(\Lambda(\theta-\Omega(s-r))Y_0+xZ_0\bigr)\diff r$. After one turn, $s=T$, the shift is the identity, so $e^{-\ii TH_\infty}$ is multiplication by $U_x(\theta)=U(T,\theta)$: the central spin sees one passage of the bump, centred at the time $s(\theta)=T-\theta/\Omega$, $0<\theta\le2\pi$.
+
+\emph{The passage is a pulse.} Since $\int_0^T\Lambda\diff r=\pi/4$ along the path, the ideal pulse is $U^\circ(\theta)=e^{-\ii x(T-s)Z_0}e^{-\ii\pi Y_0/4}e^{-\ii xsZ_0}$. In the interaction picture the two evolutions are generated by $\Lambda(r)Y_0(r)$ and $\Lambda(r)Y_0(s)$ with $Y_0(r)=e^{\ii xrZ_0}Y_0e^{-\ii xrZ_0}$, so
+\[
+ \norm{U_x(\theta)-U^\circ(\theta)}\le2|x|\int_0^T\Lambda(\theta-\Omega(T-r))\,|r-s(\theta)|\,\diff r .
+\]
+Averaged over $\theta$ the integral is at most $\frac2{\Omega^2}\int_{-\pi}^{\pi}\Lambda(u)|u|\diff u$, the factor two covering the passages that are cut by the ends of $[0,T]$. For the Fej\'er kernel $\int|u|F_L(u)\diff u\le C\log L/L$. Since $\E x^2=nJ^2$ and both sides are unitary,
+\begin{equation}\label{pulseerr}
+ \E\int_0^{2\pi}\norm{U_x-U^\circ}^2\frac{\diff\theta}{2\pi}\le C\,\frac{\sqrt n\log L}{L}\to0 .
+\end{equation}
+
+\emph{The boundary of the clock.} Differentiating the ordered exponential $p$ times in $\theta$ gives a sum of ordered integrals of products of derivatives of $\Lambda$. By Bernstein's inequality $\int|\Lambda^{(q)}|\le L^q\int \Lambda$, so $\norm{\partial_\theta^pU(s,\theta)}\le C_pL^p$ for all $s\le T$, $\theta$ and $x$, and the same holds for products of two such matrices and their adjoints. Fix a small $\eta>0$ and \leavevmode\phantomsection\label{def:n21}put $\delta=\lceil L^{1+\eta}\rceil$; for small $\eta$, $\delta=o(D)$. \leavevmode\phantomsection\label{def:n22}Let $\psi$ be $e^{\ii j\theta}\chi$ with $j\in[2\delta,D-2\delta]$ and $\chi$ a unit vector, or the product of such a function with such a matrix function. Then the part of $e^{-\ii sH_\infty}\psi$ outside the range of $P$ has norm at most $C_pL^p\delta^{-p}$. By Duhamel's formula,
+\[
+ \norm{e^{-\ii sH_D}P\psi-Pe^{-\ii sH_\infty}\psi}\le\int_0^s\norm{\Lambda}_\infty\,\norm{(1-P)e^{-\ii rH_\infty}\psi}\diff r,
+\]
+and $T\norm \Lambda_\infty=\pi L/4$. Taking $p>2/\eta$, the right side tends to zero, uniformly in $x$. The same holds with $s$ replaced by $-s$.
+
+\emph{The size.} Fix $a$. By Lemma~\ref{lem:sector}, $X_a(T)$ acts on the centre by $W_D=e^{\ii TH_D(x_a)}e^{-\ii TH_D(x)}$, up to the orientation of time, where $x$ and $x_a$ differ by the sign of $z_a$. Applying the last estimate twice, $W_D\,e^{\ii j\theta}\chi$ differs from $M(\theta)\,e^{\ii j\theta}\chi$, with $M=U_{x_a}^\dagger U_x$, by a quantity that tends to zero, for every unit vector $\chi\in\C^2$ and every $j\in[2\delta,D-2\delta]$. The other values of $j$ are a fraction $O(\delta/D)$ of all. So in~\eqref{wb},
+\[
+ w_b(X_a(T))=\tfrac14\,\E\int_0^{2\pi}\norm{M(y_b=1)-M(y_b=-1)}_2^2\,\frac{\diff\theta}{2\pi}+o(1).
+\]
+By~\eqref{pulseerr} we may replace $U$ by $U^\circ$. Then, as in the proof of Proposition~\ref{prop:pulse}, the integrand is $4\sin^2(2J(T-s))\sin^2(2Js)$, where $s=s(\theta)$ is uniform on $[0,T]$. Since $2JT=\pi$ this is $4\sin^4(2Js)$, with mean $4\cdot\frac38$. So $w_b=\frac38+o(1)$ for each of the $n-1$ spins $b\ne a$.
+\end{proof}
+
+Figure~\ref{fig:clock} shows the weight computed from~\eqref{Hclock} by diagonalization. It depends on $L/\sqrt n$ and approaches $3/8$ as this ratio grows, which suggests that dimension of order $\sqrt n$ already gives a size of order $n$.
+
+\begin{figure}[ht]\centering\input{figs/clock}\caption{Weight per outer spin for the constant Hamiltonian~\eqref{Hclock} with $D\approx3.5L$, at least $64$, for $n=64$, $256$ and $1024$. The dashed line is the value $3/8$ of Theorem~\ref{thm:clock}.}\label{fig:clock}\end{figure}
+
+\subsection*{The size grows with the dimension} A clock too small to resolve a pulse in every sector still resolves it in the sectors with a small outer field.
+
+\begin{proposition}\label{prop:growth}
+There are constants $c,C,D_0>0$ such that for all $n$ and $D$ with $D_0\le D\le\sqrt n$ there is a Hamiltonian of the form~\eqref{H} with $r=1$, all $c_b=J$, a central space of dimension at most $D$ and $\norm H\le CnJ$, such that
+\[
+ \N\bigl(X_a(\pi/2J)\bigr)\ge c\,\sqrt n\,\frac{D}{\log D}\qquad\text{for every }a .
+\]
+\end{proposition}
+\begin{proof}
+Take a clock with $D'=\lfloor D/2\rfloor$ levels, let $L=\lfloor D/(C_1\log D)\rfloor$ with $C_1$ large, and replace the pulse by the smoother one $\Lambda=\frac\Omega8F_L^2/m_L$, where $m_L=\int F_L^2\,\diff\theta/2\pi=(2L^2+1)/3L$. It has the same integral, degree less than $2L$, and $\int|u|\Lambda(u)\diff u\le CJ/L$. So the estimate before~\eqref{pulseerr} gives, in a sector with outer field $x$,
+\[
+ \int_0^{2\pi}\norm{U_x-U^\circ}^2\frac{\diff\theta}{2\pi}\le C\,\frac{|x|}{JL}.
+\]
+For the boundary of the clock we continue $U(s,\theta)$ to complex $\theta$. For $|\Im\theta|\le1/2L$ a trigonometric polynomial of degree less than $2L$ has $L^1$ norm at most $e$ times that on the real line, and only the anti-Hermitian part of the generator changes norms, so $\norm{U(s,\theta)}$ is bounded, uniformly in $s\le T$ and in $x$. Hence the Fourier coefficients of $U(s,\cdot)$, and of products of two such matrices, are at most $C'e^{-|j|/2L}$. With $\delta=\lceil4L\log L\rceil$ the part of $e^{-\ii sH_\infty}\psi$ outside the range of $P$ is then $O(L^{-3/2})$, which is small against $1/T\norm\Lambda_\infty$, and $\delta/D'\le9/C_1$. So the reduction in the proof of Theorem~\ref{thm:clock} holds with an error that is small when $C_1$ and $D_0$ are large.
+
+Now condition on the field $x_0$ of the spins other than $a$ and $b$. If $|x_0|\le\varepsilon JL$ with $\varepsilon$ small, all the fields that occur are at most $2\varepsilon JL$, the pulse is close to ideal, and the conditional value of $w_b$ is at least $\frac14$, the ideal one being $\frac38$. For $L\le\sqrt n$ and $\varepsilon L\ge2$ the event $|x_0|\le\varepsilon JL$ has probability at least $c'\varepsilon L/\sqrt n$. Hence $w_b\ge c''L/\sqrt n$, and the sum over $b\ne a$ gives the claim.
+\end{proof}
+
+Together with Theorem~\ref{thm:any} this determines the largest size up to logarithms. \leavevmode\phantomsection\label{def:n23}Let $S(n,D)$ be the supremum of $\N(X_a(\pi/2J))$ over the Hamiltonians~\eqref{H} with $r=1$, all $c_b=J$ and central dimension at most $D$. Then for $D_0\le D\le\sqrt n$
+\begin{equation}\label{sharp}
+ c\,\sqrt n\,\frac{D}{\log D}\le S(n,D)\le C\,\sqrt n\,D\log n .
+\end{equation}
+
+With the pulse of Theorem~\ref{thm:clock} and $D=6L$ the computed ratio $\N/(\sqrt n\,L)$ is $0.30$ at $L=4$ for $n=256$, $1024$ and $4096$.
+
+\section{A chain on the central spin}\label{sec:chain}
+We prove Theorem~\ref{thm:chain}. The idea is that the chain is a band of width $4\kappa$ into which the central spin can emit its excitation and from which it can absorb one, at a rate of order $J$ and at whatever value of the outer field, as long as that value lies inside the band (Figure~\ref{fig:chain}). The times of these events are not fixed, and they do the work of the pulse.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
+\node[draw,circle,thick,fill=black!8,minimum size=8mm,inner sep=0pt] (z) at (0,0) {$0$};
+\foreach \i/\ang/\lab in {1/100/1,2/140/2,3/180/3,4/220/\dots,5/260/n}{
+ \node[draw,circle,minimum size=6mm,inner sep=0pt] (s\i) at (\ang:2.0) {$\lab$};
+ \draw (z) -- (s\i);}
+\foreach \k/\lab in {1/1,2/2,3/3,4/\dots,5/M}{
+ \node[draw,rectangle,minimum size=6mm,inner sep=0pt] (c\k) at (1.35*\k,0) {$\lab$};}
+\draw[very thick,red!75!black] (z) -- node[above] {$g$} (c1);
+\foreach \k/\j in {1/2,2/3,3/4,4/5}{\draw[very thick] (c\k) -- node[above] {$\kappa$} (c\j);}
+\node at (-1.6,-2.4) {outer spins, bonds $JZ_0Z_b$};
+\node at (4.4,-0.8) {chain, exchange};
+\end{tikzpicture}
+\caption{The Hamiltonian~\eqref{Hchain}.}\label{fig:chain}
+\end{figure}
+
+\subsection*{Free fermions in each sector} The $z_b$ are conserved, and in the sector with outer field $x=J\sum_bz_b$ the Hamiltonian is $xZ_0$ plus the exchange terms. By the Jordan--Wigner transformation it is $\Gamma(h_x)-x$, where $\Gamma(h)$ is the second quantization of the one-particle matrix $h_x=h_c+g(|0\rangle\langle1|+|1\rangle\langle0|)+2x|0\rangle\langle0|$ on $\C^{M+1}$, and $h_c$ is the chain with hopping $\kappa$ on the sites $1,\dots,M$. \leavevmode\phantomsection\label{def:n24}Put $u_x(s)=e^{-\ii sh_x}$. Fix outer spins $a\ne b$ and \leavevmode\phantomsection\label{def:n25}write $x_a$ for the field with $z_a$ reversed, so that $x-x_a=2Jz_a$. The operator on the centre in Lemma~\ref{lem:sector} is $e^{\ii T(x-x_a)}$ times the second quantization of $v=u_{x_a}(T)^\dagger u_x(T)$. The phase does not depend on $z_b$. \leavevmode\phantomsection\label{def:n26}Let $v_\pm$ be the values of $v$ for $z_b=\pm1$ and $V=v_-^\dagger v_+$. Since the normalized trace of the second quantization of a unitary $V$ is $\det\frac{1+V}2$, \eqref{wb} becomes
+\[
+ w_b=\tfrac12\,\E\Bigl(1-\Re\det\frac{1+V}2\Bigr).
+\]
+If the eigenvalues of $V$ are $e^{\ii\theta_j}$ then $\bigl|\det\frac{1+V}2\bigr|=\prod_j|\cos\frac{\theta_j}2|\le\exp(-\frac12\sum_j\sin^2\frac{\theta_j}2)=\exp(-\frac18\norm{V-1}_F^2)$, where $\norm\cdot_F$ is the Frobenius norm. Since $\norm{V-1}_F=\norm{v_+-v_-}_F$,
+\begin{equation}\label{wbchain}
+ w_b\ge\tfrac12\,\E\Bigl(1-\exp\bigl(-\tfrac18\norm{(v_+-v_-)|0\rangle}^2\bigr)\Bigr).
+\end{equation}
+It is therefore enough to follow one column of $v$.
+
+\subsection*{The column} \leavevmode\phantomsection\label{def:n27}Let $d_x(s)=\langle0|u_x(s)|0\rangle$ and $\delta=2(x-x_a)=4Jz_a$. Differentiating $u_{x_a}(s)^\dagger u_x(s)$ and using $h_x-h_{x_a}=\delta|0\rangle\langle0|$ gives
+\[
+ v|0\rangle=|0\rangle-\ii\delta\int_0^Te^{\ii sh_{x_a}}|0\rangle\,d_x(s)\diff s .
+\]
+Duhamel's formula for the chain part of $e^{\ii sh_{x_a}}|0\rangle$ then shows that the chain part of $v|0\rangle$ is exactly
+\begin{equation}\label{column}
+ g\int_0^Te^{\ii\tau h_c}|1\rangle\,F(\tau)\diff\tau,\qquad F(\tau)=\delta\int_\tau^Td_x(s)\,\overline{d_{x_a}(s-\tau)}\diff s .
+\end{equation}
+
+\begin{lemma}\label{lem:band}
+\leavevmode\phantomsection\label{def:Gam}Let $|x|\le\frac34\kappa$, $\xi=x/\kappa$, $\Gamma=2\gamma J\sqrt{1-\xi^2}$ and $\Delta=\gamma J\xi$. Then as $n\to\infty$, uniformly in such $x$ and in $0\le s\le T$,
+\[
+ d_x(s)=e^{-(2\ii \leavevmode\phantomsection\label{def:n28}x+\Gamma/2+\ii\Delta)s}+o(1).
+\]
+\end{lemma}
+\begin{proof}
+Let $G(t)=\langle1|e^{-\ii th_c}|1\rangle$. Eliminating the chain from the equation for $u_x(s)|0\rangle$, the function $f(s)=e^{2\ii xs}d_x(s)$ satisfies $f(0)=1$ and
+\[
+ f'(s)=-\int_0^sK(\tau)f(s-\tau)\diff\tau,\qquad K(\tau)=g^2G(\tau)e^{2\ii x\tau}.
+\]
+For a semi-infinite chain $G(t)=J_1(2\kappa t)/\kappa t$, with $J_1$ the Bessel function. The chain of length $M$ has the same moments $\langle1|h_c^m|1\rangle$ for $m<2M$, so for $|t|\le T$ the two functions differ by at most $2(2\kappa|t|)^{2M}/(2M)!\le2(e/4)^{2M}$, which is negligible even after multiplication by $g^2$. So up to such an error $K(\tau)=\kappa\,k(\kappa\tau)$ with
+\[
+ k(z)=\gamma J\,\frac{J_1(2z)}{z}\,e^{2\ii\xi z},\qquad|k(z)|\le C\min(1,z^{-3/2}),\qquad\int_0^\infty k=\gamma J\bigl(\sqrt{1-\xi^2}+\ii\xi\bigr)=\frac\Gamma2+\ii\Delta .
+\]
+Here $|f|\le1$ and $|f'|\le\int|K|\le C$. Hence $f'(s)=-\bigl(\int_0^sK\bigr)f(s)+O\bigl(\int_0^s|K(\tau)|\tau\diff\tau\bigr)$. The error is $O(\sqrt{s/\kappa})$, and $\int_0^sK=\Gamma/2+\ii\Delta+O((\kappa s)^{-1/2})$. So $f'=-(\Gamma/2+\ii\Delta)f+\varepsilon(s)$ with $\int_0^T|\varepsilon|\to0$, and $\Re(\Gamma/2+\ii\Delta)\ge0$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chain}]
+\leavevmode\phantomsection\label{def:n29}Write $x_0=J\sum_{c\ne a,b}z_c$ and suppose $|x_0|\le\kappa/2$. Put $\xi=x_0/\kappa$, take $\Gamma$, $\Delta$ as in Lemma~\ref{lem:band} for this $\xi$, and let
+\[
+ m(\tau)=\delta\,e^{\Gamma\tau/2}\int_\tau^Te^{-(\Gamma+\ii\delta)s}\diff s .
+\]
+The four fields that occur are $x=x_0+J(z_a\pm1)$ and $x_a=x_0+J(-z_a\pm1)$. By the lemma, $F_\pm(\tau)=e^{-2\ii x_a^\pm\tau}\bigl(e^{-\ii\Delta\tau}m(\tau)+o(1)\bigr)$, where $2x_a^\pm=2x_0-2Jz_a\pm2J$. Therefore $F_+(\tau)-F_-(\tau)=e^{-2\ii x_0\tau}(\varphi(\tau)+o(1))$ with $|\varphi(\tau)|=2|\sin(2J\tau)\,m(\tau)|$. By~\eqref{column} the square of the norm of the chain part of $(v_+-v_-)|0\rangle$ is
+\[
+ \int_0^T\!\!\int_0^T\overline{(\varphi+o(1))(\tau)}\,(\varphi+o(1))(\tau')\,R(\tau-\tau')\diff\tau\diff\tau',\qquad R(\sigma)=g^2G(\sigma)e^{2\ii x_0\sigma}.
+\]
+\leavevmode\phantomsection\label{def:qchain}Again up to a negligible error, $R(\sigma)=\kappa\,r(\kappa\sigma)$ with $r(z)=\gamma J\,J_1(2z)\,z^{-1}e^{2\ii\xi z}$, which is integrable on the line with $\int_{-\infty}^\infty r=2\gamma J\sqrt{1-\xi^2}=\Gamma$. So convolution with $R$ is bounded on $L^2$ uniformly and tends to $\Gamma$ times the identity, uniformly for $|\xi|\le\frac12$ on the compact family of functions $\varphi$. Hence
+\begin{equation}\label{qxi}
+ \norm{(v_+-v_-)|0\rangle}^2\ge q(\xi)+o(1),\qquad q(\xi)=4\Gamma\int_0^T\sin^2(2J\tau)\,|m(\tau)|^2\diff\tau .
+\end{equation}
+The function $q$ is continuous and positive on $[-\frac12,\frac12]$, because $m(\tau)\ne0$ for $\tau$ close to $T$ and $\tau<T$. \leavevmode\phantomsection\label{def:n30}Let $q_0>0$ be its minimum. The variable $x_0/\kappa$ tends in law to a centred Gaussian of variance $1/\lambda^2$, so the event $|x_0|\le\kappa/2$ has probability at least some $p>0$. By~\eqref{wbchain}, $w_b\ge\frac12p\,(1-e^{-q_0/16})$ for all large $n$, and $\N(X_a(T))\ge(n-1)w_b$.
+\end{proof}
+
+Figure~\ref{fig:chainlim} compares~\eqref{qxi} with the chain at finite $\kappa$. The constant in the proof is far from the truth: the weight computed from the determinant is between $0.3$ and $0.47$ at $Jt=\pi/2$ for the three values of $g$ in Figure~\ref{fig:chainn}, and falls slowly over this range of $n$, staying above $0.3$. Figure~\ref{fig:chaint} shows how it builds up in time. The determinant formula agrees with exact diagonalization of the whole spin system, at three outer spins and a chain of three, to $10^{-15}$.
+
+\begin{figure}[ht]\centering\input{figs/chain_lim}\caption{The quantity $\norm{(v_+-v_-)|0\rangle}^2$ at $JT=\pi/2$, $\gamma=1$, on the lattice and its limit $q(\xi)$ of~\eqref{qxi}. Convergence is slowest near the edge of the band.}\label{fig:chainlim}\end{figure}
+
+\begin{figure}[ht]\centering\input{figs/chain_n}\caption{Weight per outer spin of $X_a(T)$, $JT=\pi/2$, for $\kappa=2J\sqrt n$, computed from the determinant.}\label{fig:chainn}\end{figure}
+
+\begin{figure}[ht]\centering\input{figs/chain_time}\caption{Weight per outer spin against time for $\kappa=2J\sqrt n$, $g^2=J\kappa$, and a chain long enough for $Jt=\pi$. The two sizes nearly coincide.}\label{fig:chaint}\end{figure}
+
+\subsection*{Bounded couplings, with fermions in the bath} The strong bonds are not essential if the bath may consist of fermion modes.
+
+\begin{corollary}\label{cor:blocks}
+In the setting of Theorem~\ref{thm:chain} \leavevmode\phantomsection\label{def:n31}let $m=n$, \leavevmode\phantomsection\label{def:n32}let $d$ be a fermion mode with $Z_0=2d^\dagger d-1$, and replace site $k$ of the chain by a block of fermion modes $c_{k,1},\dots,c_{k,m}$. Let
+\[
+ H=JZ_0\sum_{b=1}^nZ_b+\frac g{\sqrt m}\sum_{j=1}^m\bigl(d^\dagger c_{1,j}+c_{1,j}^\dagger d\bigr)+\frac\kappa m\sum_{k=1}^{M-1}\sum_{i,j=1}^m\bigl(c_{k,i}^\dagger c_{k+1,j}+c_{k+1,j}^\dagger c_{k,i}\bigr).
+\]
+Then every coupling is at most a constant times $J$, there are $O(n^{3/2})$ modes, $\norm H=O(nJ)$, and $\N(X_a(T))\ge cn$. For every bath mode the sum of the squares of its couplings is at most a constant times $J^2$; the mode $d$ is the only hub.
+\end{corollary}
+\begin{proof}
+The one-particle matrix maps the collective modes $m^{-1/2}\sum_ic_{k,i}$ and $d$ to one another exactly as $h_x$ does, with the hopping $\kappa$ and the first bond $g$, and it vanishes on the modes orthogonal to them. So $V$ is the matrix of Section~\ref{sec:chain} plus the identity on the other modes, $\det\frac{1+V}2$ is unchanged, and so is the proof. The bounds on the couplings are $\kappa/m\le\lambda J$, $g/\sqrt m\le\sqrt{\gamma\lambda}\,J$ and $2m(\kappa/m)^2=2\lambda^2J^2$, with $(1+\gamma/\lambda\sqrt n)\lambda^2J^2$ for the first block.
+\end{proof}
+
+\section{A driven cavity}\label{sec:cavity}
+A cavity mode is a central system of infinite dimension. Let $\mathsf a$ be its annihilation operator and let
+\begin{equation}\label{Hcav}
+ H=F(\mathsf a+\mathsf a^\dagger)+J\mathsf a^\dagger\mathsf a\sum_{b=1}^nZ_b ,
+\end{equation}
+the Hamiltonian of a resonator driven at strength $F>0$ and coupled dispersively to $n$ qubits, as in circuit quantum electrodynamics~\cite{Blais}; scrambling with other cavity couplings is studied in~\cite{MR}. Lemma~\ref{lem:tv} says nothing here. The model can be solved, and the answer is a power of the drive. The cavity starts in its vacuum $|0\rangle$, so the weight of Definition~\ref{def:size} is taken as $w_b(O)=\E\,\norm{(O-E_bO)\,|0\rangle}^2$, with $\E$ the average over all outer spins.
+
+\begin{theorem}\label{thm:cavity}
+\leavevmode\phantomsection\label{def:n33}Let $t\ne0$ and $B\ge1$. There are positive numbers $c$, $C$ and $F_0$, depending only on $Jt$ and $B$, such that for all large $n$
+\[
+ c\min\bigl\{n,\sqrt n\,(F/J)^{2/3}\bigr\}\le\N(X_a(t))\le C\min\bigl\{n,\sqrt n\,(F/J)^{2/3}\bigr\}
+\]
+for $F_0J\le F\le Jn^B$, and, if $\sin Jt\ne0$, for all $F\ge F_0J$.
+\end{theorem}
+
+So a drive of order one reaches $\sqrt n$ spins, as a single central spin does, and order $n$ is reached at a drive of order $n^{3/4}J$ (Figure~\ref{fig:cs}).
+
+\begin{figure}[ht]\centering\input{figs/cavity_size}\caption{The size through the driven cavity at $Jt=0.7$, computed exactly from~\eqref{Theta0}, for four ways of scaling the drive with $n$. The dashed lines have slopes $\frac12$, $\frac23$, $\frac56$ and $1$.}\label{fig:cs}\end{figure}
+
+\subsection*{The sectors} Take $J=1$. \leavevmode\phantomsection\label{def:cavity}The $z_b$ are conserved, and where $\sum_bz_b=y$ the cavity is a driven oscillator, $H_y=y\,\mathsf a^\dagger\mathsf a+F(\mathsf a+\mathsf a^\dagger)$. With $U_y=e^{-\ii tH_y}$, $s=z_a$ and $x=\sum_{b\ne a}z_b$,
+\[
+ X_a(t)=\sum_z|z^a\rangle\langle z|\otimes W_x,\qquad W_x=U_{x-s}^\dagger U_{x+s},
+\]
+where $z^a$ is $z$ with the spin $a$ flipped. Let $D(\alpha)=e^{\alpha\mathsf a^\dagger-\bar\alpha\mathsf a}$ be the displacement and $r=F/y$. For $y=0$ the evolution is $U_0=D(-\ii Ft)$. For $y\ne0$ we have $H_y=D(-r)\,y\mathsf a^\dagger\mathsf a\,D(r)-F^2/y$, hence
+\[
+ U_y=e^{\ii\phi_y}D(\alpha_y)e^{-\ii ty\mathsf a^\dagger\mathsf a},\qquad\alpha_y=r(e^{-\ii ty}-1),\quad\phi_y=tF^2/y-r^2\sin ty .
+\]
+Applying this twice, with $1$ for $x-s$ and $2$ for $x+s$, gives $W_x|0\rangle=e^{\ii\theta_x}|\beta_x\rangle$, a coherent state with
+\begin{equation}\label{Theta0}
+ \beta_x=(\alpha_2-\alpha_1)e^{\ii t(x-s)},\qquad\theta_x=\phi_2-\phi_1-\operatorname{Im}(\alpha_1\bar\alpha_2).
+\end{equation}
+
+\subsection*{One spin flipped} Flipping a spin $b\ne a$ from $-1$ to $1$ changes $x$ to $x+2$, so
+\begin{equation}\label{wcav}
+ w_b=\tfrac14\E\,\norm{W_{x}|0\rangle-W_{x+2}|0\rangle}^2=\tfrac12\E\Bigl(1-e^{-|\beta_{x+2}-\beta_x|^2/2}\cos\Theta_x\Bigr),
+\end{equation}
+with $x=x_0-1$, $x_0$ the sum of the other $n-2$ spins, and $\Theta_x=\theta_{x+2}-\theta_x+\operatorname{Im}(\bar\beta_x\beta_{x+2})$.
+
+\begin{lemma}\label{lem:cav}
+For $|x|\ge2$, uniformly in $F$,
+\[
+ |\beta_{x+2}-\beta_x|=\frac{8F}{x^2}\bigl|\sin t\cos\tfrac{(x+1)t}2\bigr|+O\Bigl(\frac F{|x|^3}\Bigr),
+\]
+\[
+ \Theta_x=\frac{4sF^2}{x^3}\Bigl(2t+\sin2t+2\sin t\cos\bigl((x+1+s)t\bigr)\Bigr)+O(F^2/x^4).
+\]
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:n34}Put $u=F/x$, so that $\alpha_1=F(e^{-\ii t(x-s)}-1)/(x-s)$ and $\alpha_2$ is the same with $x+s$. Expanding $F/(x\mp s)=u(1\pm s/x+O(x^{-2}))$ in~\eqref{Theta0} gives
+\[
+ \theta_x=-s\Bigl(u^2(2t+\sin2t)-\frac{4u^2}{x}\sin xt\cos t\Bigr)+O(u^2/x^2),
+\]
+\[
+ \beta_x=-2su\,e^{-\ii st}\Bigl(\ii\sin t+\frac{\cos t-e^{\ii xt}}x\Bigr)+O(u/x^2).
+\]
+The second line gives the first claim and $\operatorname{Im}(\bar\beta_x\beta_{x+2})=\frac{4u^2\sin t}{x}\bigl(\cos(x+2)t-\cos xt\bigr)+O(u^2/x^2)$. Adding the difference of the first line and using the addition formulas gives the second claim.
+\end{proof}
+
+The bracket in the lemma never vanishes. It is odd in $t$, and for $t>0$ it is at least $2t+\sin2t-2|\sin t|$. Beyond $\pi$ this is at least $2t-3>0$. On $(0,\pi]$ the function $g(t)=2t+\sin2t-2\sin t$ has $g(0)=0$ and $g'(t)=2\cos t\,(2\cos t-1)$, so it increases, then decreases to $g(\pi/2)=\pi-2>0$, then increases again. So the phase of the echo in neighbouring sectors differs by an amount of order $F^2/|x|^3$. It is of order one up to $|x|$ of order $F^{2/3}$, and that window decides the size (Figure~\ref{fig:cw}).
+
+\begin{figure}[ht]\centering\input{figs/cavity_window}\caption{The weight $\frac12(1-\operatorname{Re}\,\cdot)$ of~\eqref{wcav} against the sector $x$, for $F=10^5$ and $t=0.7$. Inside $|x|\lesssim F^{2/3}$ it is of order one, outside it falls like $F^4/x^6$.}\label{fig:cw}\end{figure}
+
+\subsection*{The phase at strong drives} Take $J=1$ and write $\lambda(\varphi)=2t+\sin2t+2\sin t\cos\varphi$ for the bracket of Lemma~\ref{lem:cav}. For strong drives the phase turns many times between neighbouring sectors, and what matters is its distribution. It is controlled by two facts about the function $h(u)=\lambda(\alpha+\tau u)/u^3$.
+
+\begin{lemma}\label{lem:h}
+For $t\ne0$ there are positive numbers $c_3\le c_4$, depending only on $t$, such that for all real $\alpha$, $\tau$ (with $\tau=0$ if $\sin t=0$) the interval $[1,2]$ contains disjoint intervals, of length at least $c_3/T$ each and at least $c_3$ together, where $T=\max(1,|\tau|)$, on which $c_3T\le|h'|\le c_4T$ and $c_3T^2\le|h''|\le c_4T^2$.
+\end{lemma}
+
+\begin{proof}
+Differentiating, the leading terms of $h'$ and $h''$ for large $|\tau|$ are $-2\tau\sin t\sin(\alpha+\tau u)/u^3$ and $-2\tau^2\sin t\cos(\alpha+\tau u)/u^3$. So for $\sin t\ne0$ and $|\tau|\ge T_0$, with $T_0$ large, one may take the intervals where $|\sin(\alpha+\tau u)|$ and $|\cos(\alpha+\tau u)|$ are both at least $\frac12$. For $|\tau|\le T_0$ the function $h$ is real analytic, and neither $h'$ nor $h''$ vanishes identically: otherwise $\lambda(\alpha+\tau u)$ would be a polynomial in $u$ of the form $u^3(a+bu)$, which being bounded on the real line would vanish, while $\lambda$ has no zeros. So every pair $(\alpha,\tau)$ has an interval as stated, which serves all nearby pairs, and the pairs $(\alpha,\tau)$ with $|\tau|\le T_0$ form a compact set.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cavity}]
+Every binomial probability for $x$ is at most $C/\sqrt n$. By~\eqref{wcav} and Lemma~\ref{lem:cav} the quantity averaged in $w_b$ is at most $\min\bigl(1,C(F^2/x^4+F^4/x^6)\bigr)$ for $|x|\ge2$, and at most $1$ always. Summed over all integers $x$ this is $O(F^{2/3})$: the range $|x|\le F^{2/3}$ gives $O(F^{2/3})$, and beyond it $F^4\sum x^{-6}=O(F^{2/3})$ and $F^2\sum x^{-4}=O(1)$. So $w_b\le CF^{2/3}/\sqrt n$. Since $\N=w_a+\sum_{b\ne a}w_b\le n+1$, the upper bound follows.
+
+For the lower bound we show that $w_b\ge c\min(1,F^{2/3}/\sqrt n)$, in five ranges of the drive.
+
+\emph{Weak drives, $F\le a_1n^{3/4}$, where $a_1>0$ is small.} Take $x\in[K_1,2K_1]$ with $K_1=a_2F^{2/3}$. If $a_2$ is a large enough constant and $F\ge F_0$, Lemma~\ref{lem:cav} gives $c_1\le|\Theta_x|\le1$ there, so the quantity averaged in~\eqref{wcav} is at least $1-\cos c_1$. As $2K_1\le\sqrt n$ this set of sectors has probability at least $cK_1/\sqrt n$.
+
+\emph{Intermediate drives, $a_1n^{3/4}\le F\le a_3n^{3/4}$,} where $a_3$ is any constant. Take $x\in[\mu\sqrt n,2\mu\sqrt n]$ with a constant $\mu$ so large that $|\Theta_x|\le1$. Then $|\Theta_x|$ lies between two positive constants, and this set of sectors has probability bounded below.
+
+\emph{Strong drives, $a_3n^{3/4}\le F\le\varepsilon n$.} \leavevmode\phantomsection\label{def:strong}Put $X=\sqrt n$ and $A=F^2/n^{3/2}$, so that $A$ is large and $A\le\varepsilon^2X$. It suffices that for a fixed share of the $x\in[X,2X]$ of the right parity
+\[
+ g(x)=\frac{4F^2}{x^3}\,\lambda\bigl((x+1+s)t\bigr)
+\]
+has $\cos g\le\frac13$: by Lemma~\ref{lem:cav} $\Theta_x$ differs from $sg(x)$ by $O(\varepsilon^2)$, so there $\cos\Theta_x\le\frac12$. Let $M$ be a large constant and $Q=\lfloor X/(M\sqrt A)\rfloor$. By Dirichlet's theorem there are integers $p$ and $1\le q\le Q$ with $|t/\pi-p/q|\le1/(qQ)$. Put $\omega=t-\pi p/q$. Along a residue class $x=x_1+2qk$ we have, modulo $2\pi$, $(x+1+s)t=\alpha_1+\omega(x-x_1)$ with a constant $\alpha_1$. Hence $g(x_1+2qk)=g_k$ with
+\[
+ g_k=4A\,h\Bigl(\frac{x_1+2qk}X\Bigr),\qquad\tau=\omega X,
+\]
+where $h$ is as above with a suitable $\alpha$, and $g_k$ makes sense for real $k$. Since $qT\le q+q|\omega|X\le Q+\pi X/Q$,
+\[
+ \Bigl|\frac{\diff^2g_k}{\diff k^2}\Bigr|=16A\,\frac{q^2}{X^2}|h''|\le C\Bigl(\frac{AQ^2}{X^2}+\frac A{Q^2}\Bigr)\le\eta,\qquad\eta=C'\bigl(M^{-2}+M^2\varepsilon^4\bigr),
+\]
+on the intervals of Lemma~\ref{lem:h}. So in every residue class the phase has a small second difference, however large the drive. Fix one of those intervals. It contains at least $c_3X/(2qT)-1$ of the points $(x_1+2qk)/X$, a number which is large when $M\sqrt A$ and $1/(M\varepsilon)$ are large. On it the derivative $g_k'$ in $k$ is monotone, $|g'_k|$ is of order $R=8AqT/X$, and $g'_k$ changes over the interval by an amount of order $R$, all with constants depending only on $t$.
+
+Let $\delta>0$ be a small constant, $L=\lceil10\pi/\delta\rceil$, and write $\norm y_{2\pi}$ for the distance from $y$ to $2\pi\mathbb Z$. Suppose first that $\norm{g'_{k_0}}_{2\pi}\ge\delta$. Then $g_{k_0+r}=g_{k_0}+rg'_{k_0}+O(\eta r^2)$, and the sum of $e^{\ii rg'_{k_0}}$ over $0\le r<L$ has modulus at most $\pi/\delta$. So the average of $\cos g_{k_0+r}$ over these $r$ is at most $\pi/(\delta L)+O(\eta L^2)$, which is at most $\frac15$ when $\eta$ is small. Therefore at least a tenth of these $L$ points have $\cos g\le\frac13$. Hence we are done if $\norm{g'_k}_{2\pi}\ge\delta$ for a tenth of the integers $k$ in the interval.
+
+Otherwise $g'_k$ is within $\delta$ of $2\pi\mathbb Z$ for nine tenths of them. Here $g'$ is monotone, and $|g''|\le\eta$ varies on the interval by a factor at most $c_4/c_3$. When $\delta$, and after it $\eta$, are small, at most $3\delta/\min|g''|$ integers have $g'_k$ within $\delta$ of a given multiple of $2\pi$, while at least $\pi/\max|g''|$ integers separate those belonging to two consecutive multiples. So if the nine tenths belonged to two or more multiples, their number would be at most $6c_4\delta/(\pi c_3)$ times the number of the other integers, which is impossible for small $\delta$. Hence they belong to one multiple $2\pi m$. If $m\ne0$, then $R$ is bounded below and $g'$ changes by an amount bounded below over them, which is impossible for small $\delta$. So $m=0$, and $|g'_k|\le\delta$ for them. There $g_k$ is monotone with steps at most $\delta$, and it changes by at least a constant times $A$, which is more than $4\pi$. Hence a fixed share of them have $\cos g_k\le\frac13$. The constants are chosen in the order $\delta$, $L$, then $M$ large and $\varepsilon$ small, then $A$ large. Summing over the intervals and the residue classes gives the claim.
+
+\emph{Very strong drives, $F\ge\varepsilon n$ and $\sin t\ne0$.} Take $\delta_1\sqrt n\le|x|\le2\delta_1\sqrt n$ with $\delta_1$ small. Two sectors that differ by $2$ cannot both make $\cos\frac{(x+1)t}2$ small, so this cosine is bounded below on a set of such sectors whose probability is bounded below. There $|\beta_{x+2}-\beta_x|$ is large by Lemma~\ref{lem:cav}, and the quantity averaged in~\eqref{wcav} is at least $\frac12$.
+
+\emph{Very strong drives at echo times, $\varepsilon n\le F\le n^B$ and $\sin t=0$.} \leavevmode\phantomsection\label{def:echo}Put $y=x+1$, which has a fixed parity. Now every $\alpha_y$ with $y\ne0$ is real and $\phi_y=tF^2/y$, so for $|y|\ge3$ the number $\beta_x$ is real and
+\[
+ \Theta_x=s\,tF^2\Bigl(\frac1{y+2}-\frac2y+\frac1{y-2}\Bigr)=\frac{8stF^2}{y(y^2-4)}.
+\]
+Since $1-u\cos\Theta\ge\frac12(1-\cos\Theta)$ for $0\le u\le1$, it suffices to show that for a fixed share of the $y\in[X,3X]$ of this parity, $X=\sqrt n$, the number $f(y)=4tF^2/(\pi y(y^2-4))$ keeps a fixed distance from the integers. Let $\nu=\lceil4B\rceil$, let $\ell$ be the largest even integer with $\ell^\nu\max_{[X,3X]}|f^{(\nu)}|\le\frac12$, and consider the difference of order $\nu$,
+\[
+ \nabla f(y)=\sum_{i=0}^\nu(-1)^{\nu-i}\binom\nu i f(y+i\ell),\qquad X\le y\le2X.
+\]
+Now $|f^{(\nu)}(u)|$ equals a constant times $F^2u^{-3-\nu}(1+O(u^{-2}))$, and $\varepsilon^2X^4\le F^2\le X^{4B}$. So $\ell\to\infty$ and $\ell/X\to0$. Hence $\nabla f(y)=\ell^\nu f^{(\nu)}(u)$ with some $u\in[X,3X]$, and $|\nabla f(y)|$ lies between a positive constant, depending only on $B$, and $\frac12$. It therefore keeps that distance from the integers, and so at least one of the $\nu+1$ numbers $f(y+i\ell)$ keeps $2^{-\nu}$ times that distance. A number $y+i\ell$ arises from at most $\nu+1$ values of $y$, which gives the share.
+\end{proof}
+
+For a drive chosen at random in a wide enough range more is true, at every time.
+
+\begin{proposition}\label{prop:half}
+Let $t\ne0$ and let $F_n$ be drive strengths with $F_n/(Jn^{3/4})\to\infty$. If $F$ is uniformly distributed on $[F_n,2F_n]$, then $\N(X_a(t))/n\to\frac12$ in probability.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:half}Take $J=1$. By~\eqref{wcav} $w_b=\frac12(1-\Re\mathcal E(F))$, where $\mathcal E(F)=\E\langle0|W_x^\dagger W_{x+2}|0\rangle$. Since $\beta_x$ is proportional to $F$ and $\theta_x$ to $F^2$, each of these inner products of coherent states equals $e^{F^2z_x}$ with a number $z_x$ which does not depend on $F$ and has $\Re z_x\le0$, and by Lemma~\ref{lem:cav} $\Im z_x=4sx^{-3}\lambda((x+1+s)t)+O(x^{-4})$ for $|x|\ge2$. Here $z_x$ depends on $s=z_a$ too. Let $(x',s')$ be an independent copy of $(x,s)$, with exponent $z'$. The number $F^2$ has on $[F_n^2,4F_n^2]$ a density $\rho$ which decreases from $1/(2F_n^2)$. Integrating by parts, for $\Re z\le0$ the integral of $e^{uz}\rho(u)$ over this interval has modulus at most $2\rho(F_n^2)/|z|=1/(F_n^2|z|)$. Hence the average over $F$ satisfies
+\[
+ \E_F|\mathcal E(F)|^2\le\E\min\Bigl(1,\frac1{F_n^2\,|\Im z_x-\Im z'|}\Bigr).
+\]
+As $n\to\infty$, along suitable subsequences, $x/\sqrt n$ converges in distribution to a standard Gaussian variable $\xi$ and, jointly, $(x+1+s)t$ modulo $2\pi$ to a variable $\psi$ which is independent of $\xi$ and uniformly distributed on a coset of a closed subgroup of the circle. So $n^{3/2}\Im z_x$ converges to $\zeta=4s\lambda(\psi)/\xi^3$. Since $\lambda$ has no zeros, the law of $\zeta$ has no atoms, and therefore the probability of $n^{3/2}|\Im z_x-\Im z'|\le\eta$ is small for small $\eta$, uniformly in large $n$. As $F_n^2/n^{3/2}\to\infty$, it follows that $\E_F|\mathcal E(F)|^2\to0$. So $w_b\to\frac12$ in probability. It is the same for all $b\ne a$, and $\N(X_a(t))=1+(n-1)w_b$.
+\end{proof}
+
+At the echo times single drives can also be followed well beyond the powers of $n$.
+
+\begin{proposition}\label{prop:quasi}
+Let $t\ne0$ with $\sin Jt=0$, and $0<\delta<\frac1{12}$. Then $\N(X_a(t))\ge n^{1-12\delta}$ for all large $n$ and all drives with $Jn^{3/4}\le F\le Jn^{\delta\ln n}$.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:quasi}Take $J=1$. For $F\le\varepsilon n$ this is part of Theorem~\ref{thm:cavity}, so let $F\ge\varepsilon n$. We keep $y$, $f$ and $\nabla f$ from the last step of the proof of that theorem, with $X=\sqrt n$, but now let the order grow with the drive: $\nu=\lceil2\varkappa\rceil+12$, where $\varkappa=\ln F^2/\ln X$. Then $4-o(1)\le\varkappa\le4\delta\ln n$. Put $\mathcal I=[X,(1+2/\nu)X]$ and $f^\ast=\max_{\mathcal I}|f^{(\nu)}|$, and let $\ell$ be the largest even integer with $\ell^\nu f^\ast\le\frac12$. On $\mathcal I$ we have $|f^{(\nu)}(u)|=(2|t|/\pi)F^2(\nu+2)!\,u^{-3-\nu}(1+o(1))$, because the second term in the expansion of $1/(u(u^2-4))$ is smaller by a factor $O(\nu^2/u^2)$. Since $\mathcal I$ is so short, the minimum of $|f^{(\nu)}|$ on it is at least $e^{-3}f^\ast$. As $((\nu+2)!)^{1/\nu}$ is of order $\nu$, the number $\ell$ is of order $X^{1-(\varkappa-3)/\nu}/\nu$, and $(\varkappa-3)/\nu$ lies between $\frac1{22}$ and $\frac12$. Hence $\ell\to\infty$, $\nu\ell\le X/\nu$ and $\ell^\nu f^\ast\ge\frac14$. So for $X\le y\le(1+1/\nu)X$ all the points $y+i\ell$ lie in $\mathcal I$, and $\frac14e^{-3}\le|\nabla f(y)|\le\frac12$. Therefore one of the numbers $f(y+i\ell)$ is at distance at least $c\,2^{-\nu}$ from the integers, with an absolute constant $c$. There are about $X/(2\nu)$ such $y$, a number $y+i\ell$ arises from at most $\nu+1$ of them, and every point of $\mathcal I$ of the right parity is taken with probability at least $c/X$. So $f(y)$ is at distance at least $c\,2^{-\nu}$ from the integers with probability at least $c/\nu^2$, and $w_b\ge c\,4^{-\nu}\nu^{-2}$. Finally $\nu\le8\delta\ln n+13$ and $8\ln4<12$, so $(n-1)w_b\ge n^{1-12\delta}$ for large $n$.
+\end{proof}
+
+Conversely, at the echo times $Jt\in2\pi\mathbb Z$, and at the odd multiples of $\pi$ when $n$ is even, a suitably chosen drive of size $e^{O(\sqrt n)}$ stops the spreading.
+
+\begin{proposition}\label{prop:stop}
+Let $Jt\in\pi\mathbb Z$, $t\ne0$, and let $n$ be even if $Jt$ is an odd multiple of $\pi$. Let $0<\varepsilon<1$ and let $L\ge1$ be an integer. For all large $n$ there is a drive $F$ with $F^2\ge LJ^2$ and
+\[
+ \ln\frac{F^2}{J^2}\le\ln L+\sqrt{\tfrac12\,n\ln(8/\varepsilon)}\;\ln\Bigl\lceil\frac{8L}{\sqrt\varepsilon}\Bigr\rceil
+\]
+for which $\N(X_a(t))\le\varepsilon n$.
+\end{proposition}
+
+\begin{proof}
+Take $J=1$ and write $t=\pi q$ with $q\in\mathbb Z\setminus\{0\}$. Then $e^{-\ii ty}=1$ for every even $y$, and also for every $y$ if $q$ is even. The sum $y$ of the $n-2$ spins below has the parity of $n$. So when $q$ is odd, $n$ is even and $y$, $y\pm2$ are even; in all cases $\alpha_y=0$ for every $y\ne0$ that occurs. Here $y$ is the sum of the $n-2$ spins other than $a$ and $b$. For $|y|\ge3$ the numbers $y-2,y,y+2$ are not $0$, so $\beta_x=\beta_{x+2}=0$ and $\phi_y=tF^2/y$, and~\eqref{wcav} reads $w_b=\tfrac12\E(1-\cos\Theta)$ with $\Theta=8tF^2/(y(y^2-4))$ as in the proof of Theorem~\ref{thm:cavity}. Always $w_b\le1$, and $\N=1+(n-1)w_b$. Put $\delta=\sqrt\varepsilon/8$ and $K=\sqrt{2\ln(8/\varepsilon)}$. By Hoeffding's inequality $|y|>K\sqrt n$ has probability at most $2e^{-K^2/2}=\varepsilon/4$, and $|y|\le2$ has probability at most $3/\sqrt{n-2}$, since each value of $y$ has probability at most $1/\sqrt{n-2}$.
+
+Let $M\le K\sqrt n/2$ be the number of $y$ with $3\le y\le K\sqrt n$ of the parity of $n$, and put $Q=\lceil L/\delta\rceil=\lceil8L/\sqrt\varepsilon\rceil$. For $k=0,1,\dots,Q^M$ take the point of the torus $(\mathbb R/\mathbb Z)^M$ with the $M$ coordinates $4qk/(y(y^2-4))$. Two of these $Q^M+1$ points lie in the same one of $Q^M$ boxes of side $1/Q$, and the difference of their indices is an integer $k_0$ with $1\le k_0\le Q^M$ for which every $4qk_0/(y(y^2-4))$ is within $1/Q$ of an integer. Take $F^2=Lk_0$. Then $F^2\ge L$, and $4qF^2/(y(y^2-4))$ is within $L/Q\le\delta$ of an integer for each of these $y$, so that $\Theta=2\pi\cdot4qF^2/(y(y^2-4))$ is at most $2\pi\delta$ away from $2\pi\mathbb Z$, and the same holds for $-y$ since $\Theta$ is odd in $y$. Hence $\frac12(1-\cos\Theta)\le\pi^2\delta^2<\varepsilon/6$ on these sectors. In the other sectors the weight is at most $1$. So
+\[
+ \N\le1+n\Bigl(\frac\varepsilon6+\frac\varepsilon4+\frac3{\sqrt{n-2}}\Bigr)\le\varepsilon n
+\]
+for large $n$. Finally $\ln F^2\le\ln L+M\ln Q$ and $M\le K\sqrt n/2=\sqrt{\frac12n\ln(8/\varepsilon)}$ give the stated bound.
+\end{proof}
+
+\begin{figure}[ht]\centering\input{figs/cavity_ratio}\caption{The exact size divided by $\sqrt n\,(F/J)^{2/3}$ at $Jt=0.7$. It stays of order one until $F$ approaches $Jn^{3/4}$, where the size is of order $n$ and can grow no further.}\label{fig:cr}\end{figure}
+
+\subsection*{A warm cavity} The two evolutions in $W_x$ turn at frequencies that differ by $2s$ in every sector, so that $W_x=e^{\ii\theta_x}D(\beta_x)e^{-2\ii st\mathsf a^\dagger\mathsf a}$. \leavevmode\phantomsection\label{def:warm}Let the cavity start in the thermal state $\rho_{\bar n}$ with $\bar n$ photons and take $w_b(O)=\E\Tr\bigl(\rho_{\bar n}(O-E_bO)^\dagger(O-E_bO)\bigr)$. The only change in~\eqref{wcav} is that $e^{-|\beta_{x+2}-\beta_x|^2/2}$ becomes $e^{-(\bar n+1/2)|\beta_{x+2}-\beta_x|^2}$, the familiar dephasing by coherent states~\cite{Gambetta}. The lower bounds use only the phase, or a dephasing that this factor strengthens, and in the upper bound only the constant changes. So Theorem~\ref{thm:cavity} holds for a warm cavity with constants that depend on $\bar n$ as well.
+
+In the sectors that decide the result the cavity holds about $(F/x)^2\approx F^{2/3}$ photons. At the threshold $F\approx Jn^{3/4}$ a typical sector, $x\approx\sqrt n$, holds about $\sqrt n$ photons, the same number as the dimension at which a finite central system can first reach order $n$. In an experiment one reads $w_b$ as the loss of contrast of an echo on the resonator when one qubit is flipped, and the window of Figure~\ref{fig:cw} is visible in the dependence on the number of excited qubits. Photon loss, which~\eqref{Hcav} leaves out, limits the usable times.
+
+\section{Computing the size exactly}\label{sec:compute}
+Formula~\eqref{wb} removes the outer spins: $w_b$ is an average of norms of $D\times D$ matrices over the values of the fields. For equal couplings within $r$ groups the fields take $O((n/r)^r)$ values, each costing one eigendecomposition. The algorithm for one group is:
+\begin{enumerate}
+\item form the binomial probabilities $p_j$ of $x'_j=J(2j-(n-2))$, $j=0,\dots,n-2$;
+\item diagonalize $K+xM$ for $x=x'_j$ and $x'_j\pm2J$, all matrices at once;
+\item assemble $W(x'_j\pm J)$ and return $1+(n-1)\sum_jp_j\frac14\norm{\Delta W(x'_j)}_2^2$.
+\end{enumerate}
+It handles $n=8192$ with $D=2$ on a laptop in well under a minute, where the direct computation stops near $n=14$. We checked it against the direct computation of $e^{\ii tH}X_ae^{-\ii tH}$ for random $K$, $M$, couplings and fields with $D=2,3,4$ and $n=5$; the weights agree to within $2\cdot10^{-15}$.
+
+\section{An experiment}\label{sec:experiment}
+The comparison needs a centre with a controllable spin, outer spins that are conserved on the time scale $1/J$, and access to single outer spins. An electron spin of a nitrogen-vacancy centre in diamond with nearby ${}^{13}$C nuclei is such a system (Figure~\ref{fig:nv}), and registers of ten qubits have been controlled~\cite{Bradley}. In the two electron levels used, the secular hyperfine coupling is $\tfrac{1-Z_0}{2}\sum_aA_aZ_a/2$, which is of the form~\eqref{H} with $c_a=-A_a/4$. A microwave drive gives a constant $K$, and a single microwave pulse gives Proposition~\ref{prop:pulse}. The couplings differ widely from nucleus to nucleus, the transverse hyperfine terms and the couplings among nuclei do not commute with $Z_a$, and the electron loses coherence; all three limit the times and the number of spins, and we have not modelled them.
+
+The weight on spin $b$ is measured by an out-of-time-order correlator: with unpolarized outer spins,
+\[
+ w_b(O)=1-\frac14\sum_{P\in\{1,X_b,Y_b,Z_b\}}\frac{\Tr(OPOP)}{\Tr 1},
+\]
+for $O=X_a(t)$. Running the evolution backwards is possible here because a $\pi$ rotation of the centre about $Y_0$ reverses both $Z_0$ and a drive along $X_0$; the nuclear Zeeman terms have to be refocused.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
+\draw[->,very thick] (-0.0,-0.5) -- (0,0.5);
+\node[draw,circle,fill=black!10,minimum size=10mm] (e) at (0,0) {e};
+\foreach \ang/\r in {20/2.2,70/1.6,130/2.6,185/1.8,240/2.4,285/1.5,330/2.8}{
+ \node[draw,circle,minimum size=6mm,inner sep=0pt] (n) at (\ang:\r) {\tiny ${}^{13}$C}; \draw[dashed] (e) -- (n);}
+\draw[->] (-4.2,1.2) -- (-0.7,0.3);
+\node[anchor=east] at (-4.2,1.2) {microwave: constant or pulsed};
+\end{tikzpicture}
+\caption{A nitrogen-vacancy register: the electron is the centre, the nuclei are the outer spins, and the couplings are unequal.}\label{fig:nv}
+\end{figure}
+
+Liquid-state molecules with one central nucleus and several equivalent ones are another option~\cite{Mahesh}; Jones et al.\ applied a controlled-NOT from a ${}^{31}$P nucleus to the nine protons of trimethyl phosphite to make ten-spin states~\cite{Jones}, which is the same kind of operation. There the protons cannot be addressed one at a time, so only collective versions of the correlator are available. Figure~\ref{fig:nine} gives the exact curves for nine equal couplings. At $n=9$ and $Jt=\pi/2$ a constant field gives at most about $5.5$ (for $h=1.3J$), against $9$ for the pulse. At other times it does better, and with strong fields and long times it comes close to $9$ (about $8.6$ for $h=8J$ at $Jt=7.2$, and about $9.0$ for $h=20J$ at $Jt=16.1$), so the two protocols are best compared at $Jt=\pi/2$ and by their growth with $n$.
+
+\begin{figure}[ht]\centering\input{figs/nine}\caption{Size for nine outer spins with equal couplings.}\label{fig:nine}\end{figure}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item Are the logarithms in~\eqref{sharp} needed? The one above comes from $\int|\varphi'|$, and the one below from the boundary of the clock.
+\item What is the sharp constant in Lemma~\ref{lem:count}(a) for complex pencils? Take $D$ weakly coupled levels with different slopes. They meet in $D(D-1)/2$ places, and each meeting turns two eigenvectors by a right angle, so the total length tends to $\pi D(D-1)/2$. For real symmetric pencils this is the supremum: hyperplanes $w^Tv=0$ in place of quadrics give the upper bound $\pi D(D-1)/2$, since each of their crossings is a double zero of $w^T\operatorname{adj}(A+xM-\lambda)w$. For Hermitian pencils the proof gives $2D^2$ for large $D$.
+\item Can every coupling be kept bounded with spins alone? Corollary~\ref{cor:blocks} uses fermion modes in the bath, so that one collective mode per block evolves freely. With spins the hoppings between blocks are not quadratic.
+\item The coupling operators take finitely many values here. For central spins that interact with one another and couple to each outer spin along its own direction, neither theorem applies: the proof of Theorem~\ref{thm:any} needs many spins that move the field along the same line, so that Erd\H{o}s's inequality can be used on it.
+\item What if the outer spins have dynamics of their own, for instance a transverse field on each? The sectors are then lost and with them Lemma~\ref{lem:sector}.
+\item At the echo times $\sin Jt=0$, $t\ne0$, Theorem~\ref{thm:cavity} covers drives up to any fixed power of $n$, and Proposition~\ref{prop:quasi} reaches $n^{\delta\ln n}$ with a small loss. Neither can cover all drives: for $Jt=2\pi$, $n$ odd and $F^2/J^2$ the least common multiple of $1,\dots,n$ one has $\alpha_y=0$ and $\phi_y\in2\pi\mathbb Z$ in every sector, so that $X_a(t)=X_a$ and $\N=1$ at an enormous drive. That drive is exponentially large in $n$, and Proposition~\ref{prop:stop} shows that at $Jt\in2\pi\mathbb Z$, and at the odd multiples of $\pi$ for even $n$, the size can be made to drop below $\varepsilon n$ with $\ln F$ of order $\sqrt n$. What happens between $n^{\delta\ln n}$ and $e^{C\sqrt n}$, for typical drives and for the worst one? Is $e^{c\sqrt n}$ needed? And what does the loss of photons during the evolution do to the exponent $\frac23$?
+\end{enumerate}
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The programs that compute the sizes, check them against direct computation and draw the figures are with the source files and the compiled paper at \url{https://github.com/yspennstate/central-spin-operator-spreading}. No proof depends on these computations. Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+\end{sloppypar}
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work.
+They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record
+claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the
+Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\begingroup\Large
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. Agents running Claude Sonnet 5.6 and Claude Sonnet 5.5 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework} under the author's direction, proved the statements, wrote the programs and wrote the text. Proposition~\ref{prop:stop} is due to a Claude Sonnet 5.5 agent. Further instances of Claude Sonnet 5.6, in a reviewer's role, reviewed the proofs and prepared the release; one of them proved the second bound in Theorem~\ref{thm:any}. The arguments rest on the Littlewood--Offord inequality of Erd\H{o}s~\cite{Erdos}, on B\'ezout's theorem~\cite{Fulton} and on the Kac--Rice formula~\cite{AW}. The question of scrambling times is due to Sekino and Susskind~\cite{SS}, and the study of operator growth on the star to Lucas~\cite{Lucas}. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{3pt}
+\bibitem{Blais} A.~Blais, R.-S.~Huang, A.~Wallraff, S.~M.~Girvin and R.~J.~Schoelkopf, \emph{Cavity quantum electrodynamics for superconducting electrical circuits: an architecture for quantum computation}, Phys. Rev. A \textbf{69} (2004), 062320, \doi{10.1103/PhysRevA.69.062320}.
+\bibitem{Bradley} C.~E.~Bradley, J.~Randall, M.~H.~Abobeih, R.~C.~Berrevoets, M.~J.~Degen, M.~A.~Bakker, M.~Markham, D.~J.~Twitchen and T.~H.~Taminiau, A ten-qubit solid-state spin register with quantum memory up to one minute, Phys. Rev. X \textbf{9} (2019), 031045, \doi{10.1103/PhysRevX.9.031045}.
+\bibitem{BKS} S.~Boixo, E.~Knill, and R.~D.~Somma, \emph{Quantum state preparation by phase randomization}, arXiv:0903.1652.
+\bibitem{AW} J.-M.~Aza\"\i s and M.~Wschebor, \emph{Level sets and extrema of random processes and fields}, Wiley, 2009, \doi{10.1002/9780470434642}.
+\bibitem{BBKGS} R.~Belyansky, P.~Bienias, Y.~A.~Kharkov, A.~V.~Gorshkov and B.~Swingle, Minimal model for fast scrambling, Phys. Rev. Lett. \textbf{125} (2020), 130601, \doi{10.1103/PhysRevLett.125.130601}.
+\bibitem{LCL} Z.~Li, S.~Choudhury and W.~V.~Liu, Fast scrambling without appealing to holographic duality, Phys. Rev. Research \textbf{2} (2020), 043399, \doi{10.1103/PhysRevResearch.2.043399}.
+\bibitem{ST} J.~Szabo and N.~Trivedi, Fast-scrambling and operator confinement using an auxiliary qubit, 2023, \arx{2301.02091}.
+\bibitem{ChenLucas} C.-F.~Chen and A.~Lucas, Operator growth bounds from graph theory, Commun. Math. Phys. \textbf{385} (2021), 1273--1323, \arx{1905.03682}.
+\bibitem{Erdos} P.~Erd\H{o}s, On a lemma of Littlewood and Offord, Bull. Amer. Math. Soc. \textbf{51} (1945), 898--902, \doi{10.1090/S0002-9904-1945-08454-7}.
+\bibitem{Fenner} S.~A.~Fenner, Implementing the fanout gate by a Hamiltonian, 2003, \arx{quant-ph/0309163}.
+\bibitem{FW} S.~Fenner and R.~Wosti, Implementing the quantum fanout operation with simple pairwise interactions, Quantum Inf. Comput. \textbf{23} (2023), 1081--1090, \arx{2203.01141}.
+\bibitem{EK} A.~Edelman and E.~Kostlan, \emph{How many zeros of a random polynomial are real?}, Bull. Amer. Math. Soc. \textbf{32} (1995), 1--37, \doi{10.1090/S0273-0979-1995-00571-9}.
+\bibitem{Gambetta} J.~Gambetta, A.~Blais, D.~I.~Schuster, A.~Wallraff, L.~Frunzio, J.~Majer, M.~H.~Devoret, S.~M.~Girvin and R.~J.~Schoelkopf, \emph{Qubit-photon interactions in a cavity: measurement-induced dephasing and number splitting}, Phys. Rev. A \textbf{74} (2006), 042318, \doi{10.1103/PhysRevA.74.042318}.
+\bibitem{Fulton} W.~Fulton, \emph{Algebraic curves: an introduction to algebraic geometry}, Addison--Wesley, 1989.
+\bibitem{Guo} A.~Y.~Guo, A.~Deshpande, S.-K.~Chu, Z.~Eldredge, P.~Bienias, D.~Devulapalli, Y.~Su, A.~M.~Childs and A.~V.~Gorshkov, Implementing a fast unbounded quantum fanout gate using power-law interactions, Phys. Rev. Research \textbf{4} (2022), L042016, \doi{10.1103/PhysRevResearch.4.L042016}.
+\bibitem{HS} P.~H\o yer and R.~\v Spalek, Quantum fan-out is powerful, Theory Comput. \textbf{1} (2005), 81--103, \doi{10.4086/toc.2005.v001a005}.
+\bibitem{Jones} J.~A.~Jones, S.~D.~Karlen, J.~Fitzsimons, A.~Ardavan, S.~C.~Benjamin, G.~A.~D.~Briggs and J.~J.~L.~Morton, Magnetic field sensing beyond the standard quantum limit using 10-spin NOON states, Science \textbf{324} (2009), 1166--1168, \doi{10.1126/science.1170730}.
+\bibitem{KLG} A.~V.~Khaetskii, D.~Loss and L.~Glazman, Electron spin decoherence in quantum dots due to interaction with nuclei, Phys. Rev. Lett. \textbf{88} (2002), 186802, \doi{10.1103/PhysRevLett.88.186802}.
+\bibitem{LSHOH} N.~Lashkari, D.~Stanford, M.~Hastings, T.~Osborne and P.~Hayden, Towards the fast scrambling conjecture, J. High Energy Phys. \textbf{2013}, no.~4, 022, \arx{1111.6580}.
+\bibitem{Lucas} A.~Lucas, Quantum many-body dynamics on the star graph, \arx{1903.01468}, 2019.
+\bibitem{Mahesh} T.~S.~Mahesh, D.~Khurana, V.~R.~Krithika, G.~J.~Sreejith and C.~S.~Sudheer Kumar, Star-topology registers: NMR and quantum information perspectives, J. Phys.: Condens. Matter \textbf{33} (2021), 383002, \arx{2102.05203}.
+\bibitem{SS} Y.~Sekino and L.~Susskind, Fast scramblers, J. High Energy Phys. \textbf{2008}, no.~10, 065, \arx{0808.2096}.
+\bibitem{MR} J.~Marino and A.~M.~Rey, \emph{Cavity-QED simulator of slow and fast scrambling}, Phys. Rev. A \textbf{99} (2019), 051803, \doi{10.1103/PhysRevA.99.051803}, \arx{1810.00866}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{WSO} M.~P.~Woods, R.~Silva and J.~Oppenheim, Autonomous quantum machines and finite-sized clocks, Ann. Henri Poincar\'e \textbf{20} (2019), 125--218, \doi{10.1007/s00023-018-0736-9}.
+\bibitem{Yin} C.~Yin, Fast quantum computation with all-to-all Hamiltonians, 2025, \arx{2509.25345}.
+\end{thebibliography}
+
+\appendix
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\renewcommand{\arraystretch}{1.25}\linespread{1.18}\selectfont
+\begin{longtable}{p{0.22\textwidth}p{0.40\textwidth}ll}
+\toprule
+symbol & meaning & section & defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$n$, $a$, $b$ & number of outer spins, two of them & \S\ref{sec:intro} & \eqref{H}\\
+$X_a,Y_a,Z_a$ & Pauli matrices of outer spin $a$ & \S\ref{sec:intro} & \eqref{H}\\
+$X_0,Y_0,Z_0$ & Pauli matrices of a single central spin & \S\ref{sec:star} & p.~\pageref{def:star}\\
+$\sigma_\ell$ & Pauli vector of central spin $\ell$ & \S\ref{sec:intro} & Theorem~\ref{thm:ind}\\
+$D$, $K$, $M_g$ & central dimension, central Hamiltonian, coupling operators & \S\ref{sec:intro} & \eqref{H}\\
+$G_g$, $n_g$, $r$ & group of spins coupling through $M_g$, its size, number of groups & \S\ref{sec:intro} & \eqref{H}\\
+$c_a$, $J$, $\kappa$ & couplings, their bound, their lower ratio & \S\ref{sec:intro} & Theorem~\ref{thm:any}\\
+$d_a$, $f_\ell$ & fields on outer and central spins & \S\ref{sec:intro} & \eqref{H}, Theorem~\ref{thm:ind}\\
+$\tau$ & rescaled time $J|t|$ & \S\ref{sec:intro} & Theorem~\ref{thm:any}\\
+$\N$, $w_b$, $E_b$ & size, weight on spin $b$, Pauli average & \S\ref{sec:size} & Definition~\ref{def:size}\\
+$x$, $x'$, $\xi$, $\xi'$ & fields made by the outer spins & \S\ref{sec:size} & p.~\pageref{def:x}\\
+$U$, $W$ & central evolution, echo operator & \S\ref{sec:size} & Lemma~\ref{lem:sector}\\
+$\bar N_t$ & time average & \S\ref{sec:any} & p.~\pageref{def:avg}\\
+$\TV$, $\varphi$ & total variation in trace norm, phase average & \S\ref{sec:any} & Lemma~\ref{lem:tv}\\
+$h$ & field on the central spin & \S\ref{sec:star} & p.~\pageref{def:star}\\
+$L$, $\hat\jmath$, $\Lambda$, $\Omega$ & pulse degree, clock level, pulse, clock speed & \S\ref{sec:clock} & p.~\pageref{def:clock}\\
+$\mathsf a$, $F$ & cavity mode and drive strength & \S\ref{sec:cavity} & \eqref{Hcav}\\
+$U_y$, $W_x$, $\beta_x$, $\theta_x$, $\Theta_x$ & cavity evolution, echo, its coherent state and phases & \S\ref{sec:cavity} & p.~\pageref{def:cavity}\\
+$X'_k$, $Y'_k$, $Z'_k$ & Pauli matrices of site $k$ of the chain & \S\ref{sec:intro} & p.~\pageref{def:n0}\\
+$X'_0$ & central spin counted as site $0$ of the chain & \S\ref{sec:intro} & p.~\pageref{def:n1}\\
+$\lambda$ & chain coupling in units of $J\sqrt n$ & \S\ref{sec:intro} & p.~\pageref{def:n2}\\
+$\norm\cdot$ & operator norm, and normalized Hilbert--Schmidt norm with index $2$ & \S\ref{sec:size} & p.~\pageref{def:n3}\\
+$y$ & configuration of the other outer spins & \S\ref{sec:size} & p.~\pageref{def:n4}\\
+$\theta$ & overlap of two central echoes & \S\ref{sec:star} & p.~\pageref{def:n5}\\
+$y$ & configuration of the other outer spins, independent centres & \S\ref{sec:ind} & p.~\pageref{def:n6}\\
+$\partial_u$ & derivative along the direction $u$ & \S\ref{sec:ind} & p.~\pageref{def:n7}\\
+$G_\pm$ & the two fields $\xi'\pm c_a$ & \S\ref{sec:ind} & p.~\pageref{def:n8}\\
+$\mathcal R$ & rotation of the Bloch vector produced by a field & \S\ref{sec:ind} & p.~\pageref{def:n9}\\
+$\mathcal A$ & constant in the bound on the rotation & \S\ref{sec:ind} & p.~\pageref{def:n10}\\
+$\eta^2$ & square of the quantity $\eta$ bounded in that proof & \S\ref{sec:ind} & p.~\pageref{def:n11}\\
+$E_j$ & eigenvalues of the pencil, with eigenvectors $v_j$ & \S\ref{sec:any} & p.~\pageref{def:n12}\\
+$u$, $w$ & first two columns of a Haar distributed unitary & \S\ref{sec:any} & p.~\pageref{def:n13}\\
+$s$ & speed $\norm{\dot v_j}$ at a fixed point & \S\ref{sec:any} & p.~\pageref{def:n14}\\
+$z$ & components of $v_j$ in a basis that begins with $u,w$ & \S\ref{sec:any} & p.~\pageref{def:n15}\\
+$H_0$ & coupling Hamiltonian without the central field & \S\ref{sec:pulse} & p.~\pageref{def:n16}\\
+$\theta$ & rotation angle $c_atz_a$ & \S\ref{sec:pulse} & p.~\pageref{def:n17}\\
+$H_D$ & clock Hamiltonian of one sector & \S\ref{sec:clock} & p.~\pageref{def:n18}\\
+$H_\infty$ & clock without a boundary, on the circle & \S\ref{sec:clock} & p.~\pageref{def:n19}\\
+$T$ & period of the clock & \S\ref{sec:clock} & p.~\pageref{def:n20}\\
+$\delta$ & margin kept from the ends of the clock & \S\ref{sec:clock} & p.~\pageref{def:n21}\\
+$\psi$ & clock state supported away from the ends & \S\ref{sec:clock} & p.~\pageref{def:n22}\\
+$S(n,D)$ & largest size over the clock Hamiltonians & \S\ref{sec:clock} & p.~\pageref{def:n23}\\
+$u_x$ & evolution of the column in the sector $x$ & \S\ref{sec:chain} & p.~\pageref{def:n24}\\
+$x_a$ & field with the spin $z_a$ reversed & \S\ref{sec:chain} & p.~\pageref{def:n25}\\
+$v_\pm$ & values of $v$ for $z_b=\pm1$ & \S\ref{sec:chain} & p.~\pageref{def:n26}\\
+$d_x$ & return amplitude of the first site & \S\ref{sec:chain} & p.~\pageref{def:n27}\\
+$G$ & amplitude on the site next to the centre & \S\ref{sec:chain} & p.~\pageref{def:n28}\\
+$x_0$ & field of the spins other than $a$ and $b$ & \S\ref{sec:chain} & p.~\pageref{def:n29}\\
+$q_0$ & positive minimum in the lower bound & \S\ref{sec:chain} & p.~\pageref{def:n30}\\
+$m$ & number of fermion modes in a block & \S\ref{sec:chain} & p.~\pageref{def:n31}\\
+$d$ & fermion mode that replaces the central spin & \S\ref{sec:chain} & p.~\pageref{def:n32}\\
+$t$ & time, fixed and nonzero & \S\ref{sec:cavity} & p.~\pageref{def:n33}\\
+$u$ & ratio $F/x$ of drive to sector field & \S\ref{sec:cavity} & p.~\pageref{def:n34}\\
+$\bar n$, $\rho_{\bar n}$ & photon number and thermal state of a warm cavity & \S\ref{sec:cavity} & p.~\pageref{def:warm}\\
+$q(x,\lambda)$ & polynomial used in the counting of common zeros & \S\ref{sec:any} & p.~\pageref{def:qsec}\\
+$q(\xi)$ & limit of the squared distance on the semi-infinite chain & \S\ref{sec:chain} & p.~\pageref{def:qchain}\\
+$V$, $V_\ell$ & product of the echo operators of independent centres & \S\ref{sec:ind} & p.~\pageref{def:V}\\
+$\Gamma$, $\Delta$ & rate and frequency shift & \S\ref{sec:chain} & p.~\pageref{def:Gam}\\
+$X$, $A$, $M$, $Q$, $\omega$, $g_k$ & scales for strong drives & \S\ref{sec:cavity} & p.~\pageref{def:strong}\\
+$F_n$, $\mathcal E(F)$, $z_x$, $\xi$, $\psi$, $\zeta$ & strong drives, averaged overlap, limits & \S\ref{sec:cavity} & p.~\pageref{def:half}\\
+$B$, $\nu$, $\ell$, $f$, $\nabla f$ & power of $n$ and finite differences at echo times & \S\ref{sec:cavity} & p.~\pageref{def:echo}\\
+$\varkappa$, $\mathcal I$, $f^\ast$ & growth of the drive and a window, echo times & \S\ref{sec:cavity} & p.~\pageref{def:quasi}\\
+$W_c$, $\xi_\pm$, $\Delta_c$, $P_\pm(c,\xi)$ & $W$ at strength $c$, two fields, change of $W_c$, time averages & \S\ref{sec:any} & p.~\pageref{def:wc}\\
+\end{longtable}
+\endgroup
+\end{document}

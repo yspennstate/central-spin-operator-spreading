@@ -1,0 +1,43 @@
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize}]
+\begin{scope}
+\clip (-0.02,-0.02) rectangle (11.020,5.680);
+\draw[thick,blue!70!black] (0.000,1.293) -- (1.571,1.276) -- (3.143,1.273) -- (4.714,1.272) -- (7.857,1.270) -- (11.000,1.270);
+\fill[blue!70!black] (0.000,1.293) circle (1.6pt);
+\fill[blue!70!black] (1.571,1.276) circle (1.6pt);
+\fill[blue!70!black] (3.143,1.273) circle (1.6pt);
+\fill[blue!70!black] (4.714,1.272) circle (1.6pt);
+\fill[blue!70!black] (7.857,1.270) circle (1.6pt);
+\fill[blue!70!black] (11.000,1.270) circle (1.6pt);
+\draw[thick,green!45!black] (0.000,1.294) -- (1.571,1.365) -- (3.143,1.194) -- (4.714,1.043) -- (7.857,0.865) -- (11.000,0.783);
+\fill[green!45!black] (0.000,1.294) circle (1.6pt);
+\fill[green!45!black] (1.571,1.365) circle (1.6pt);
+\fill[green!45!black] (3.143,1.194) circle (1.6pt);
+\fill[green!45!black] (4.714,1.043) circle (1.6pt);
+\fill[green!45!black] (7.857,0.865) circle (1.6pt);
+\fill[green!45!black] (11.000,0.783) circle (1.6pt);
+\draw[dashed,red!75!black] (0.000,1.294) -- (1.571,2.274) -- (3.143,2.611) -- (4.714,2.781) -- (7.857,2.952) -- (11.000,3.037);
+\draw[dashed,black!55] (0.000,1.294) -- (11.000,1.294);
+\end{scope}
+\draw (0,0) rectangle (11.000,5.600);
+\draw (0.000,0) -- (0.000,-0.08) node[below] {$2$};
+\draw (1.571,0) -- (1.571,-0.08) node[below] {$4$};
+\draw (4.714,0) -- (4.714,-0.08) node[below] {$8$};
+\draw (7.857,0) -- (7.857,-0.08) node[below] {$12$};
+\draw (11.000,0) -- (11.000,-0.08) node[below] {$16$};
+\draw (0,0.000) -- (-0.08,0.000) node[left] {$0$};
+\draw (0,0.824) -- (-0.08,0.824) node[left] {$0.5$};
+\draw (0,1.647) -- (-0.08,1.647) node[left] {$1$};
+\draw (0,2.471) -- (-0.08,2.471) node[left] {$1.5$};
+\draw (0,3.294) -- (-0.08,3.294) node[left] {$2$};
+\draw (0,4.118) -- (-0.08,4.118) node[left] {$2.5$};
+\node[below] at (5.500,-0.55) {dimension $D$};
+\node[rotate=90,above] at (-1.0,2.800) {total length divided by $D^2$};
+\draw[thick,blue!70!black] (5.400,5.300) -- (6.000,5.300);
+\node[anchor=west] at (6.050,5.300) {two bundles of levels};
+\draw[thick,green!45!black] (5.400,4.880) -- (6.000,4.880);
+\node[anchor=west] at (6.050,4.880) {random pencils, largest of five};
+\draw[dashed,red!75!black] (5.400,4.460) -- (6.000,4.460);
+\node[anchor=west] at (6.050,4.460) {bound of the lemma};
+\draw[dashed,black!55] (5.400,4.040) -- (6.000,4.040);
+\node[anchor=west] at (6.050,4.040) {$\pi/4$};
+\end{tikzpicture}
